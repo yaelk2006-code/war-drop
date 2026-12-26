@@ -4,7 +4,7 @@
 
 ## מה יש בריפו
 - `docs/` – עמוד תצוגה של הבובה בתלת־ממד (`index.html` + `doll.glb`). אפשר לפרסם אותו כאתר דרך GitHub Pages.
-- `app/` – האפליקציה עצמה (יועלה בשלב הבא, מפוצלת לקבצים).
+- `docs/app/` – האפליקציה עצמה, מפוצלת לקבצים: `index.html`, `app.css`, `app.js` (הקוד), `avdata.js` (נתוני הבובה והבגדים הכבדים), ותיקיות `face/`, `closet/`, `avatar/`.
 
 ## איך עובדות שתיים על אותו ריפו
 1. לפני שמתחילות: `git pull`.
@@ -15,3 +15,8 @@
 
 ## פרסום האתר (GitHub Pages)
 Settings > Pages > Source: Deploy from a branch > Branch: `main` / folder: `/docs` > Save.
+
+## האפליקציה באתר
+אחרי הפעלת Pages: https://yaelk2006-code.github.io/war-drop/app/
+
+לעריכת הקוד – עורכים `docs/app/app.js` או `docs/app/app.css`. אל תערכו את `avdata.js` ידנית, הוא קובץ נתונים ענק.
