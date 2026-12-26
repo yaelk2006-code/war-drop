@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>war-drop – הבובה בתלת־ממד</title>
+<meta name="claude:search" content="A 3D viewer showing a realistic woman figure in a grey long-sleeve top and leggings. You can drag to rotate, pinch or scroll to zoom, and tap buttons for front, side and back views. Dark grey studio background with soft shadow.">
+<style>
+html,body{margin:0;height:100%;background:#2b2b2e;color:#eee;font-family:system-ui,sans-serif}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#bar{position:fixed;bottom:14px;left:0;right:0;display:flex;gap:8px;justify-content:center;z-index:2}
+button{background:#44444a;color:#fff;border:0;border-radius:20px;padding:10px 18px;font-size:15px}
+button:active{background:#66666e}
+#msg{position:fixed;top:12px;left:0;right:0;text-align:center;font-size:14px;opacity:.8}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="msg">טוען את הבובה…</div>
+<div id="bar"><button data-v="front">חזית</button><button data-v="side">צד</button><button data-v="back">גב</button></div>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+const cv=document.getElementById('c'),msg=document.getElementById('msg');
+const r=new THREE.WebGLRenderer({canvas:cv,antialias:true});r.setPixelRatio(Math.min(devicePixelRatio,2));
+r.shadowMap.enabled=true;r.outputColorSpace=THREE.SRGBColorSpace;
+const s=new THREE.Scene();s.background=new THREE.Color(0x2b2b2e);
+const cam=new THREE.PerspectiveCamera(30,1,0.1,100);
+s.add(new THREE.HemisphereLight(0xffffff,0x555560,1.4));
+const d=new THREE.DirectionalLight(0xffffff,2.2);d.position.set(2,4,3);d.castShadow=true;d.shadow.mapSize.set(2048,2048);
+Object.assign(d.shadow.camera,{left:-2,right:2,top:2,bottom:-2});s.add(d);
+const fl=new THREE.DirectionalLight(0xffffff,0.8);fl.position.set(-3,2,-3);s.add(fl);
+const g=new THREE.Mesh(new THREE.CircleGeometry(2,64),new THREE.ShadowMaterial({opacity:.35}));g.rotation.x=-Math.PI/2;g.receiveShadow=true;s.add(g);
+const ctl=new OrbitControls(cam,cv);ctl.enableDamping=true;ctl.minDistance=0.6;ctl.maxDistance=8;
+let H=1.6;
+function view(v){const a={front:0,side:Math.PI/2,back:Math.PI}[v],R=4.2;cam.position.set(Math.sin(a)*R,H*0.55,Math.cos(a)*R);ctl.target.set(0,H*0.5,0);ctl.update()}
+function size(){r.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()}
+addEventListener('resize',size);size();
+document.querySelectorAll('button').forEach(b=>b.onclick=()=>view(b.dataset.v));
+new GLTFLoader().load('doll.glb',gl=>{
+ const o=gl.scene;const b=new THREE.Box3().setFromObject(o);const h=b.max.y-b.min.y;const k=1.62/h;o.scale.setScalar(k);
+ const b2=new THREE.Box3().setFromObject(o);o.position.y-=b2.min.y;o.position.x-=(b2.min.x+b2.max.x)/2;o.position.z-=(b2.min.z+b2.max.z)/2;
+ o.traverse(m=>{if(m.isMesh){m.castShadow=true;if(m.material){m.material.side=THREE.DoubleSide}}});
+ s.add(o);H=1.62;view('front');msg.remove();
+},undefined,e=>{msg.textContent='לא הצלחתי לטעון את המודל'});
+view('front');
+(function loop(){requestAnimationFrame(loop);ctl.update();r.render(s,cam)})();
+</script>
+</body>
+</html>
