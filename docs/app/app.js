@@ -851,7 +851,7 @@ function homeHTML(){
   var photo=S.pv==='photo';
   var stage=photo?'<div class="photoav" id="photoav"><div class="pfloor"></div><img src="'+PHOTO_URL+'" alt="התמונה שלך" draggable="false"></div>':use3d()?'<div id="stage3d" class="stage3d"></div>':'<div class="stagesvg">'+avatarSVG(S.profile,pcs,{anim:S.anim,fill:true,vb:'-10 0 320 600'})+'</div>';
   var h='<section class="hero" aria-label="האווטאר שלך"><div class="hud"><h1 class="wordmark">war-drop</h1><button class="pill" data-a="editAvatar" aria-label="עריכת האווטאר והמידות"><span>'+greet()+'</span><b>'+esc(S.profile.name||'את')+'</b></button></div>';
-  h+='<div class="stagebox">'+stage+ghostsHTML(photo)+placeBarHTML()+'<div class="hudtags"><button class="hgreet" data-a="editAvatar" aria-label="עריכת האוואטר"><span>'+greet()+'</span> <b>'+esc(S.profile.name||'את')+'</b></button><div class="hrow"><span class="tag">'+esc(todayStr())+'</span><span class="tag num">'+c.temp+'°</span></div></div>';
+  h+='<div class="stagebox">'+stage+ghostsHTML(photo)+lookCapHTML()+'<div class="hudtags"><button class="hgreet" data-a="editAvatar" aria-label="עריכת האוואטר"><span>'+greet()+'</span> <b>'+esc(S.profile.name||'את')+'</b></button><div class="hrow"><span class="tag">'+esc(todayStr())+'</span><span class="tag num">'+c.temp+'°</span></div></div>';
   if(photo)h+='<button class="sarr2 l" data-a="sugNext" aria-label="הצעה הבאה"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="sarr2 r" data-a="sugPrev" aria-label="הצעה קודמת"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><button class="favb'+(favIdx()>-1?' on':'')+'" data-a="fav" aria-label="שמירה למועדפים" aria-pressed="'+(favIdx()>-1)+'"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.600a4.3 4.3 0 0 1 7.500 2.700c0 5.600-7.500 10.200-7.500 10.200z"/></svg></button><span class="hint mono">גררי להטיה</span>';else if(G3.ok)h+='<span class="hint mono">גררי לסיבוב · צבטי לזום</span>';
   h+=(photo?'':'<button class="wbtn" data-a="goCloset" aria-label="לארון הווירטואלי">'+svgI('wardrobe')+'</button>')+'</div>';
   h+='<div class="dock">'+(G3.model?'<p class="dwhy">הדמות שהעלית מוצגת עם הבגדים שלה. התאמת לוק פועלת רק על הדמות הרגילה.</p>':'')
@@ -1347,6 +1347,7 @@ var _c=ctxNow;
 ctxNow=function(){var c=_c.apply(this,arguments);try{if(c&&S.temp==null&&!S.wxManual&&S.wx&&S.wx.ok){c.temp=S.wx.t;c.rain=!!S.wx.rain}}catch(e){}return c};
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-a="weather"]');if(b)S.wxManual=true},true);
 function load(lat,lon){
+  if(S.loc)return;
   var u='https://api.open-meteo.com/v1/forecast?latitude='+lat+'&longitude='+lon+'&current=temperature_2m,precipitation,weather_code&timezone=auto';
   fetch(u).then(function(r){return r.json()}).then(function(j){
     var cu=j&&j.current;if(!cu||typeof cu.temperature_2m!=='number')return;
@@ -1360,7 +1361,7 @@ function go(){
   var done=false,fb=function(){if(done)return;done=true;load(32.08,34.78)};
   try{if(navigator.geolocation){var to=setTimeout(fb,4000);navigator.geolocation.getCurrentPosition(function(p){if(done)return;done=true;clearTimeout(to);load(p.coords.latitude,p.coords.longitude)},function(){clearTimeout(to);fb()},{timeout:3500,maximumAge:600000})}else fb()}catch(e){fb()}
 }
-setTimeout(go,300);setInterval(go,30*60*1000);
+setTimeout(go,300);setInterval(go,30*60*1000);window.__wxGo=go;
 })();
 function todayStr(){var d=new Date();try{return d.toLocaleDateString('he-IL',{weekday:'long',day:'numeric',month:'numeric'})}catch(e){return d.getDate()+'.'+(d.getMonth()+1)}}
 (function(){var st=document.createElement('style');st.textContent='.hero .favb{top:5px!important;left:16px!important;right:auto!important;width:34px!important;height:34px!important}';document.head.appendChild(st)})();
@@ -1492,7 +1493,7 @@ var _rr=render;render=function(){closeOv();return _rr.apply(this,arguments)};
 var st=document.createElement('style');st.textContent='.lkov{position:fixed;left:0;width:100%;z-index:30;background:rgba(247,247,245,.35);font-family:"Frank Ruhl Libre",serif;color:#161616;animation:lkf .35s ease both}.lkov svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.lkov .ln{stroke:#161616;stroke-width:1;fill:none;stroke-dasharray:1400;stroke-dashoffset:1400;animation:lkd .9s .15s ease-out forwards}.lkov .bx{stroke:#161616;stroke-width:1;fill:none;opacity:0;animation:lkf .5s .1s ease forwards}.lkov .dt{fill:#161616;opacity:0;animation:lkf .4s .5s ease forwards}.lkov .nt{position:absolute;width:35%;font-size:11.5px;line-height:1.5;direction:rtl;text-align:justify;opacity:0;animation:lkf .6s .7s ease forwards}.lkov .nt b{display:block;font-size:12.5px;font-weight:700;margin-bottom:2px}.lkov .nt i{display:block;font-style:normal;font-size:10px;opacity:.7;margin-bottom:3px}.lkov text{font-size:7px;fill:#161616;opacity:0;animation:lkf .5s .9s ease forwards}@keyframes lkd{to{stroke-dashoffset:0}}@keyframes lkf{from{opacity:0}to{opacity:1}}';document.head.appendChild(st);
 function notes(){var pcs={};try{pcs=resolve(S.look)||{}}catch(_){}var ks=Object.keys(pcs);var order=['outer','dress','top','bottom','shoes','shoe'];ks.sort(function(a,b){var x=order.indexOf(a),y=order.indexOf(b);return (x<0?9:x)-(y<0?9:y)});var items=ks.map(function(k){return pcs[k]&&pcs[k].name}).filter(Boolean);var txt='';try{txt=whyText(ctxNow(),pcs)||''}catch(_){}var segs=txt.split(/[.!\n·]+/).map(function(x){return x.trim()}).filter(Boolean);var gen=['שכבה שמתאימה למזג האוויר של היום','צבעים שמשתלבים עם הגוון והעיניים שלך','משלים את הלוק ומתאים לאירוע'];var pick=items.length>=3?[items[0],items[Math.floor(items.length/2)],items[items.length-1]]:items.slice(0,3);var out=[];pick.forEach(function(n,i){out.push({t:n,d:segs[i]||gen[i]})});if(!out.length)out.push({t:'הלוק',d:segs[0]||gen[0]});return out}
 function openOv(){var stg=document.querySelector('.hero .stagebox');if(!stg)return;var r=stg.getBoundingClientRect(),W=window.innerWidth,VH=window.innerHeight;var mb=VH*0.74-r.top,mh=VH*0.49,top=mb-mh;var N=notes();var P=[{x:W*0.53,y:top+mh*0.2},{x:W*0.5,y:top+mh*0.5},{x:W*0.56,y:top+mh*0.88}];var T=[{l:1,y:top+mh*0.08},{l:0,y:top+mh*0.5},{l:1,y:top+mh*0.76}];var svg='',txt='',bw=W*0.2,H=mh,ex='';function pl(pts,d){var s=pts.map(function(q){return q[0].toFixed(1)+','+q[1].toFixed(1)}).join(' ');var o='<polyline class="ln" style="animation-delay:'+d+'s" points="'+s+'"/>';pts.forEach(function(q){o+='<circle class="dt" cx="'+q[0]+'" cy="'+q[1]+'" r="2"/>'});return o}ex+=pl([[W*0.55,top-H*0.04],[W*0.46,top+H*0.22],[W*0.51,top+H*0.52],[W*0.7,top+H*0.8],[W*0.66,top+H*0.9]],0.05);ex+=pl([[W*0.46,top+H*0.22],[W*0.455,top+H*0.98]],0.2);ex+=pl([[W*0.51,top+H*0.52],[W*0.4,top+H*0.72],[W*0.43,top+H*0.97]],0.3);ex+=pl([[W*0.55,top-H*0.04],[W*0.6,top+H*0.1],[W*0.5,top+H*0.52]],0.4);ex+='<text transform="translate('+(W*0.475)+','+(top+H*0.42)+') rotate(-90)">3.14</text><text transform="translate('+(W*0.44)+','+(top+H*0.72)+') rotate(-90)">77.7</text><text transform="translate('+(W*0.585)+','+(top+H*0.08)+') rotate(-72)">Pivot</text>';N.forEach(function(n,i){var p=P[i],t=T[i];var tw=W*0.35,tx=t.l?W*0.06+tw:W*0.94-tw;var ey=t.y+12;svg+='<rect class="bx" x="'+(p.x-bw/2)+'" y="'+(p.y-mh*0.07)+'" width="'+bw+'" height="'+(mh*0.14)+'"/>';svg+='<line class="ln" x1="'+p.x+'" y1="'+p.y+'" x2="'+tx+'" y2="'+ey+'"/>';svg+='<circle class="dt" cx="'+p.x+'" cy="'+p.y+'" r="2.5"/><circle class="dt" cx="'+tx+'" cy="'+ey+'" r="2.5"/>';txt+='<div class="nt" style="top:'+t.y+'px;'+(t.l?'left:6%':'right:6%')+';animation-delay:'+(0.7+i*0.15)+'s"><i>'+(i+1)+'.</i><b>'+esc(n.t)+'</b>'+esc(n.d)+'</div>'});closeOv();OV=document.createElement('div');OV.className='lkov';OV.style.top=r.top+'px';OV.style.height=r.height+'px';OV.innerHTML='<svg>'+ex+svg+'</svg>'+txt;OV.addEventListener('click',closeOv);document.body.appendChild(OV);try{window.__snd&&window.__snd('ok')}catch(_){}}
-document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-a=whyOpen]');if(b){e.stopPropagation();e.preventDefault();if(OV)closeOv();else openOv()}},true);
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-a=whyOpen]');if(b){e.stopPropagation();e.preventDefault();if(OV)closeOv();else{openOv();if(OV){var lb=document.createElement('button');lb.className='locbtn';lb.setAttribute('data-a','locOpen');lb.textContent='מקום';OV.appendChild(lb)}}}},true);window.__closeOv=function(){closeOv()};
 })();
 (function(){
 var st=document.createElement('style');st.textContent='.hero .wordmark,.wordmark{pointer-events:auto!important;cursor:pointer}';document.head.appendChild(st);
@@ -1864,7 +1865,7 @@ function render(keepScroll){
     v.innerHTML=flush?homeHTML():'<div class="page">'+(S.tab==='closet'?closetHTML():S.tab==='looks'?looksHTML():findHTML())+'</div>';
   }else v.innerHTML=S.editing?'<div class="page">'+createHTML()+'</div>':onbHTML();
   var oldSh=document.querySelector('.sheet'),shs=oldSh?oldSh.scrollTop:0;
-  $('#sheet').innerHTML=S.sheet?(S.sheet==='event'?eventSheetHTML():S.sheet==='tune'?tuneSheetHTML():S.sheet==='why'?whySheetHTML():S.sheet==='find'?findSheetHTML():S.sheet==='build'?buildSheetHTML():S.sheet==='view'?viewSheetHTML():sheetHTML()):'';
+  $('#sheet').innerHTML=S.sheet?(S.sheet==='event'?eventSheetHTML():S.sheet==='tune'?tuneSheetHTML():S.sheet==='loc'?locSheetHTML():S.sheet==='why'?whySheetHTML():S.sheet==='find'?findSheetHTML():S.sheet==='build'?buildSheetHTML():S.sheet==='view'?viewSheetHTML():sheetHTML()):'';
   var newSh=document.querySelector('.sheet');if(newSh&&oldSh)newSh.scrollTop=shs;
   S.anim=false;mount3d();avSync();avMount();placeApply();
   v.scrollTop=keepScroll?sc:0;
@@ -2150,6 +2151,10 @@ document.addEventListener('click',function(e){
       S.why='';S.anim=true;S.sheet=false;S.tab='home';render();break}
     case 'cview':S.cview=v;render(true);break;
     case 'tagf':S.tag=S.tag===v?null:v;render(true);break;
+    case 'locOpen':if(window.__closeOv)window.__closeOv();S.sheet='loc';render(true);break;
+    case 'locSearch':locSearch();break;
+    case 'locPick':locPick(+v);break;
+    case 'locClear':S.loc=null;S.wx=null;S.event=S.event;regen(true);render(true);if(window.__wxGo)window.__wxGo();break;
     case 'colf':S.col=S.col===v?null:v;render(true);break;
     case 'placePick':{var pf=document.getElementById('placefile');if(pf)pf.click();break}
     case 'placeRm':S.place=null;try{localStorage.removeItem(PLACE_KEY)}catch(e){}placeApply();break;
@@ -2228,15 +2233,76 @@ function colorChipsHTML(){
     var o=COLORS[c];return '<button class="chip colchip" data-a="colf" data-v="'+c+'" aria-pressed="'+(S.col===c)+'" aria-label="'+esc(o.l)+'"><i class="cdot" style="background:'+o.h+'"></i>'+esc(o.l)+'</button>';
   }).join('')+'</div>';
 }
-function placeBarHTML(){
-  return '<div class="placebar"><button class="pbtn" data-a="placePick" aria-label="הוספת תמונה של המקום">מקום</button><button class="pbtn" id="placeRm" data-a="placeRm" hidden>הסרה</button></div><input id="placefile" type="file" accept="image/*" hidden>';
+function lookCapHTML(){
+  var pcs=resolve(S.look),ks=Object.keys(pcs);if(!ks.length)return '';
+  var c=ctxNow(),lum=0,n=0;
+  ks.forEach(function(k){var o=COLORS[pcs[k].color];if(!o)return;var m=/#(..)(..)(..)/.exec(o.h);lum+=(parseInt(m[1],16)*.3+parseInt(m[2],16)*.59+parseInt(m[3],16)*.11);n++});
+  lum=n?lum/n:128;
+  var tone=lum>170?'בהיר':lum<90?'כהה ואלגנטי':'רגוע';
+  var air=c.temp>=27?'קליל ואוורירי':c.temp>=20?'נעים וקליל':c.temp>=13?'שכבתי ומחמם':'חם ועוטף';
+  var day=c.rain?'יום גשום':c.temp>=22?'יום שמשי':'יום קריר';
+  var evp={work:'ליום עבודה',social:'ליציאה עם חברות',date:'לדייט',formal:'לאירוע',casual:'לשוטטות',sport:'לאימון'}[c.event]||'ליום רגיל';
+  var where=S.loc?' · '+S.loc.name.split(',')[0]:'';
+  return '<p class="lookcap">'+air+' ו'+tone+' ל'+day+', '+evp+where+'</p>';
 }
+function locSheetHTML(){
+  return '<div class="sheet-wrap" data-a="sheetBg"><div class="sheet" role="dialog" aria-label="מקום"><div class="row"><h2 class="t" style="margin:0;font-size:20px">לאן את הולכת?</h2><button class="x" data-a="addClose" aria-label="סגירה">'+svgI('x')+'</button></div>'+placeSectionHTML()+'</div></div>';
+}
+function placeSectionHTML(){
+  var h='<section class="look" id="placesec"><h2>המקום שאת הולכת אליו</h2>';
+  h+='<div class="locrow"><input id="locq" type="text" placeholder="לדוגמה: רחוב הנמל תל אביב" value="'+esc(S.lq||'')+'" autocomplete="off"><button class="btn primary" data-a="locSearch">חיפוש</button></div>';
+  if(S.lbusy)h+='<p class="muted">מחפשת…</p>';
+  if(S.lres&&S.lres.length)h+='<div class="locres">'+S.lres.map(function(r,i){return '<button class="locit" data-a="locPick" data-v="'+i+'">'+esc(r.display_name)+'</button>'}).join('')+'</div>';
+  else if(S.lres)h+='<p class="muted">לא נמצא מקום. נסי שם אחר.</p>';
+  if(S.loc){
+    var L=S.loc,d=.006,bb=[L.lon-d,L.lat-d/1.6,L.lon+d,L.lat+d/1.6].join('%2C');
+    h+='<div class="locnow"><b>'+esc(L.name)+'</b><p class="why">'+L.t+'°'+(L.rain?', גשם':'')+' · אווירה: '+esc(L.vibeTxt)+'. התאמתי את הלוק (אירוע: '+esc(L.evl)+').</p>'
+      +'<iframe class="locmap" title="מפה" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox='+bb+'&amp;layer=mapnik&amp;marker='+L.lat+'%2C'+L.lon+'"></iframe>'
+      +'<button class="btn" data-a="locClear">ביטול המקום</button></div>';
+  }
+  h+='<div class="locrow" style="margin-top:10px"><button class="btn" data-a="placePick">'+(S.place?'החלפת תמונת מקום':'או: תמונה של המקום כרקע')+'</button>'+(S.place?'<button class="btn" data-a="placeRm">הסרת תמונה</button>':'')+'</div><input id="placefile" type="file" accept="image/*" hidden></section>';
+  return h;
+}
+var VIBES=[
+ [/harbou?r|marina|port\b|beach|pier|promenade|waterfront|נמל|חוף|טיילת|מרינה/i,'social','ים ורוח, נינוח וצעיר'],
+ [/restaurant|bar\b|pub|nightclub|club|מסעדה|בר\b|מועדון/i,'date','בילוי ערב'],
+ [/cafe|coffee|bakery|קפה|מאפייה/i,'casual','קפה ושוטטות'],
+ [/office|commercial|business|bank|government|coworking|משרד|בנק|עירייה/i,'work','עסקי ומקצועי'],
+ [/theatre|theater|hotel|wedding|event|opera|museum|gallery|concert|אולם|תיאטרון|מלון|מוזיאון|גלריה/i,'formal','אירוע מוקפד'],
+ [/park|garden|nature|forest|trail|hiking|stadium|sports|gym|pitch|פארק|גן|שביל|אצטדיון|ספורט/i,'sport','תנועה ושטח פתוח'],
+ [/mall|shop|market|retail|marketplace|קניון|שוק|חנות/i,'casual','קניות ושוטטות']
+];
+function vibeOf(r){
+  var t=[r.class,r.type,r.category,r.display_name].join(' ');
+  for(var i=0;i<VIBES.length;i++)if(VIBES[i][0].test(t))return {ev:VIBES[i][1],txt:VIBES[i][2]};
+  return {ev:'casual',txt:'עירוני ויומיומי'};
+}
+function locSearch(){
+  var q=($('#locq')||{}).value||'';q=q.trim();if(!q)return;
+  S.lq=q;S.lbusy=true;S.lres=null;render(true);
+  fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=5&accept-language=he&q='+encodeURIComponent(q))
+   .then(function(r){return r.json()}).then(function(j){S.lres=j||[];S.lbusy=false;render(true)})
+   .catch(function(){S.lres=[];S.lbusy=false;render(true);toast('אין חיבור לחיפוש מקומות')});
+}
+function locPick(i){
+  var r=S.lres&&S.lres[i];if(!r)return;
+  var lat=+r.lat,lon=+r.lon,v=vibeOf(r);
+  var u='https://api.open-meteo.com/v1/forecast?latitude='+lat+'&longitude='+lon+'&current=temperature_2m,precipitation,weather_code&timezone=auto';
+  fetch(u).then(function(x){return x.json()}).then(function(j){
+    var cu=j.current,code=cu.weather_code||0,rain=(cu.precipitation>0)||(code>=51&&code<=67)||(code>=80&&code<=99),t=Math.round(cu.temperature_2m);
+    var ev=EV.filter(function(e){return e.id===v.ev})[0]||EV[0];
+    S.loc={name:r.display_name.split(',').slice(0,2).join(','),lat:lat,lon:lon,t:t,rain:rain,vibeTxt:v.txt,evl:ev.l};
+    S.wx={ok:true,t:t,rain:rain,at:Date.now()};S.wxManual=false;S.temp=null;S.event=ev.id;S.lres=null;
+    try{regen(true)}catch(e){}persist();render(true);
+  }).catch(function(){toast('לא הצלחתי להביא מזג אוויר למקום')});
+}
+document.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target&&e.target.id==='locq'){e.preventDefault();locSearch()}});
 function placeApply(){
   if(S.place===undefined){try{S.place=localStorage.getItem(PLACE_KEY)||null}catch(e){S.place=null}}
   var b=document.querySelector('.stagebox');if(!b)return;
   if(S.place){b.style.backgroundImage='url("'+S.place+'")';b.style.backgroundSize='cover';b.style.backgroundPosition='center bottom';b.classList.add('hasplace')}
   else{b.style.backgroundImage='';b.classList.remove('hasplace')}
-  var r=document.getElementById('placeRm');if(r)r.hidden=!S.place;
+  
 }
 function placeFromFile(f){
   var rd=new FileReader();
