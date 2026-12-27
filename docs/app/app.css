@@ -189,3 +189,9 @@ input[type=text]::placeholder{color:var(--ink-2)}
 .sheet-wrap{position:absolute;inset:0;background:rgba(10,10,10,.5);display:flex;align-items:flex-end;justify-content:center;z-index:20}
 .sheet{width:100%;max-width:640px;max-height:92%;overflow-y:auto;background:var(--bg);border-radius:24px 24px 0 0;padding:20px max(18px,env(safe-area-inset-right,0px)) 24px max(18px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:16px}
 .toast{position:absolute;inset-inline:16px;bottom:84px;z-index:30;padding:12px 16px;border-radius:14px;background:var(--ink);color:var(--bg);text-align:center;font-weight:500;max-width:420px;margin-inline:auto}
+
+.placebar{position:absolute;top:56px;inset-inline-start:14px;z-index:6;display:flex;gap:8px}
+.pbtn{min-height:34px;padding:0 14px;border:1px solid var(--ink);background:var(--surface);font-size:13px;border-radius:0}
+.stagebox.hasplace{border-radius:18px;overflow:hidden}
+.colrow{display:flex;gap:8px;overflow-x:auto;padding:2px 0 6px;scrollbar-width:none}.colrow::-webkit-scrollbar{display:none}.colrow .chip{flex:none;min-height:36px;padding:0 12px}.colrow .chip[aria-pressed="true"]{background:var(--ink);color:var(--surface)}
+.cdot{display:inline-block;width:14px;height:14px;border-radius:50%;border:1px solid var(--line)}

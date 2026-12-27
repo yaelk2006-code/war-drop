@@ -851,7 +851,7 @@ function homeHTML(){
   var photo=S.pv==='photo';
   var stage=photo?'<div class="photoav" id="photoav"><div class="pfloor"></div><img src="'+PHOTO_URL+'" alt="התמונה שלך" draggable="false"></div>':use3d()?'<div id="stage3d" class="stage3d"></div>':'<div class="stagesvg">'+avatarSVG(S.profile,pcs,{anim:S.anim,fill:true,vb:'-10 0 320 600'})+'</div>';
   var h='<section class="hero" aria-label="האווטאר שלך"><div class="hud"><h1 class="wordmark">war-drop</h1><button class="pill" data-a="editAvatar" aria-label="עריכת האווטאר והמידות"><span>'+greet()+'</span><b>'+esc(S.profile.name||'את')+'</b></button></div>';
-  h+='<div class="stagebox">'+stage+ghostsHTML(photo)+'<div class="hudtags"><button class="hgreet" data-a="editAvatar" aria-label="עריכת האוואטר"><span>'+greet()+'</span> <b>'+esc(S.profile.name||'את')+'</b></button><div class="hrow"><span class="tag">'+esc(todayStr())+'</span><span class="tag num">'+c.temp+'°</span></div></div>';
+  h+='<div class="stagebox">'+stage+ghostsHTML(photo)+placeBarHTML()+'<div class="hudtags"><button class="hgreet" data-a="editAvatar" aria-label="עריכת האוואטר"><span>'+greet()+'</span> <b>'+esc(S.profile.name||'את')+'</b></button><div class="hrow"><span class="tag">'+esc(todayStr())+'</span><span class="tag num">'+c.temp+'°</span></div></div>';
   if(photo)h+='<button class="sarr2 l" data-a="sugNext" aria-label="הצעה הבאה"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="sarr2 r" data-a="sugPrev" aria-label="הצעה קודמת"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><button class="favb'+(favIdx()>-1?' on':'')+'" data-a="fav" aria-label="שמירה למועדפים" aria-pressed="'+(favIdx()>-1)+'"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.600a4.3 4.3 0 0 1 7.500 2.700c0 5.600-7.500 10.200-7.500 10.200z"/></svg></button><span class="hint mono">גררי להטיה</span>';else if(G3.ok)h+='<span class="hint mono">גררי לסיבוב · צבטי לזום</span>';
   h+=(photo?'':'<button class="wbtn" data-a="goCloset" aria-label="לארון הווירטואלי">'+svgI('wardrobe')+'</button>')+'</div>';
   h+='<div class="dock">'+(G3.model?'<p class="dwhy">הדמות שהעלית מוצגת עם הבגדים שלה. התאמת לוק פועלת רק על הדמות הרגילה.</p>':'')
@@ -878,7 +878,7 @@ function viewSheetHTML(){
 var GROUPS={top:'חולצות',bottom:'תחתונים',dress:'שמלות',outer:'שכבות עליונות',shoes:'נעליים'};
 function filtered(){
   var q=S.q.trim();
-  return S.closet.filter(function(i){return (S.filter==='all'||KINDS[i.kind].slot===S.filter)&&(!S.tag||i.tags.indexOf(S.tag)>-1)&&(!q||matchQ(i,q))});
+  return S.closet.filter(function(i){return (S.filter==='all'||KINDS[i.kind].slot===S.filter)&&(!S.tag||i.tags.indexOf(S.tag)>-1)&&(!S.col||i.color===S.col)&&(!q||matchQ(i,q))});
 }
 var HANGER='<svg class="hg" viewBox="0 0 40 22" aria-hidden="true"><path d="M20 2.500c0-1.800 2.200-2.300 3-.9s-.4 2.700-3 4V8L3 19.500h34L20 8"/></svg>';
 function rackHTML(items){
@@ -921,6 +921,7 @@ function closetHTML(){
   h+='<label class="search" for="q">'+svgI('find')+'<input id="q" type="text" value="'+esc(S.q)+'" placeholder="חיפוש לפי שם או סוג…" autocomplete="off"></label>';
   h+='<div class="chips" role="group" aria-label="תגיות">'+EV.filter(function(e){return !e.base}).map(function(e){return '<button class="chip" data-a="tagf" data-v="'+e.id+'" aria-pressed="'+(S.tag===e.id)+'"># '+esc(e.l)+'</button>'}).join('')+'</div>';
   h+='<div class="chips">'+F.map(function(f){return '<button class="chip" data-a="filter" data-v="'+f[0]+'" aria-pressed="'+(S.filter===f[0])+'">'+f[1]+'</button>'}).join('')+'</div>';
+  h+=colorChipsHTML();
   h+='<div id="cbody" class="page" style="gap:18px">'+closetBodyHTML()+'</div>';
   return h;
 }
@@ -1865,7 +1866,7 @@ function render(keepScroll){
   var oldSh=document.querySelector('.sheet'),shs=oldSh?oldSh.scrollTop:0;
   $('#sheet').innerHTML=S.sheet?(S.sheet==='event'?eventSheetHTML():S.sheet==='tune'?tuneSheetHTML():S.sheet==='why'?whySheetHTML():S.sheet==='find'?findSheetHTML():S.sheet==='build'?buildSheetHTML():S.sheet==='view'?viewSheetHTML():sheetHTML()):'';
   var newSh=document.querySelector('.sheet');if(newSh&&oldSh)newSh.scrollTop=shs;
-  S.anim=false;mount3d();avSync();avMount();
+  S.anim=false;mount3d();avSync();avMount();placeApply();
   v.scrollTop=keepScroll?sc:0;
 }
 var tt=null;
@@ -2149,6 +2150,9 @@ document.addEventListener('click',function(e){
       S.why='';S.anim=true;S.sheet=false;S.tab='home';render();break}
     case 'cview':S.cview=v;render(true);break;
     case 'tagf':S.tag=S.tag===v?null:v;render(true);break;
+    case 'colf':S.col=S.col===v?null:v;render(true);break;
+    case 'placePick':{var pf=document.getElementById('placefile');if(pf)pf.click();break}
+    case 'placeRm':S.place=null;try{localStorage.removeItem(PLACE_KEY)}catch(e){}placeApply();break;
     case 'filter':S.filter=v;render();break;
     case 'delItem':S.sheet=false;S.closet=S.closet.filter(function(i){return i.id!==v});persist();regen(true);render(true);break;
     case 'delSaved':S.saved=S.saved.filter(function(x){return x.id!==v});persist();render(true);break;
@@ -2214,7 +2218,42 @@ document.addEventListener('change',function(e){
   }
 });
 
+/* ---------- filter by colour + place photo behind the avatar ---------- */
+var PLACE_KEY='wardrop.place';
+function colorChipsHTML(){
+  var seen={},list=[];
+  S.closet.forEach(function(i){if(i.color&&COLORS[i.color]&&!COLORS[i.color].hide&&!seen[i.color]){seen[i.color]=1;list.push(i.color)}});
+  if(list.length<2)return '';
+  return '<div class="colrow" role="group" aria-label="צבע">'+list.map(function(c){
+    var o=COLORS[c];return '<button class="chip colchip" data-a="colf" data-v="'+c+'" aria-pressed="'+(S.col===c)+'" aria-label="'+esc(o.l)+'"><i class="cdot" style="background:'+o.h+'"></i>'+esc(o.l)+'</button>';
+  }).join('')+'</div>';
+}
+function placeBarHTML(){
+  return '<div class="placebar"><button class="pbtn" data-a="placePick" aria-label="הוספת תמונה של המקום">מקום</button><button class="pbtn" id="placeRm" data-a="placeRm" hidden>הסרה</button></div><input id="placefile" type="file" accept="image/*" hidden>';
+}
+function placeApply(){
+  if(S.place===undefined){try{S.place=localStorage.getItem(PLACE_KEY)||null}catch(e){S.place=null}}
+  var b=document.querySelector('.stagebox');if(!b)return;
+  if(S.place){b.style.backgroundImage='url("'+S.place+'")';b.style.backgroundSize='cover';b.style.backgroundPosition='center bottom';b.classList.add('hasplace')}
+  else{b.style.backgroundImage='';b.classList.remove('hasplace')}
+  var r=document.getElementById('placeRm');if(r)r.hidden=!S.place;
+}
+function placeFromFile(f){
+  var rd=new FileReader();
+  rd.onload=function(){var im=new Image();im.onload=function(){
+    var mx=1200,k=Math.min(1,mx/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);
+    c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+    S.place=c.toDataURL('image/jpeg',.82);
+    try{localStorage.setItem(PLACE_KEY,S.place)}catch(e){toast('התמונה גדולה מדי לשמירה, היא תוצג רק עכשיו')}
+    placeApply();toast('המקום נוסף. אפשר לסובב ולהגדיל את הבובה.');
+  };im.onerror=function(){toast('לא הצלחתי לפתוח את התמונה')};im.src=rd.result};
+  rd.readAsDataURL(f);
+}
+document.addEventListener('change',function(e){var t=e.target;if(t&&t.id==='placefile'&&t.files&&t.files[0]){var f=t.files[0];t.value='';placeFromFile(f)}});
+
+
 load();
 if(S.screen==='app'&&!S.mineFresh)regen(true);
 render();
 })();
+
