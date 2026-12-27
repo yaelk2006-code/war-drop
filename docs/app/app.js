@@ -2256,7 +2256,7 @@ function placeSectionHTML(){
   else if(S.lres)h+='<p class="muted">לא נמצא מקום. נסי שם אחר.</p>';
   if(S.loc){
     var L=S.loc,d=.006,bb=[L.lon-d,L.lat-d/1.6,L.lon+d,L.lat+d/1.6].join('%2C');
-    h+='<div class="locnow"><b>'+esc(L.name)+'</b><p class="why">'+L.t+'°'+(L.rain?', גשם':'')+' · אווירה: '+esc(L.vibeTxt)+'. התאמתי את הלוק (אירוע: '+esc(L.evl)+').</p>'
+    h+='<div class="locnow"><b>'+esc(L.name)+'</b><p class="why">'+'<bdi>'+L.t+'°</bdi>'+(L.rain?', גשם':'')+' · אווירה: '+esc(L.vibeTxt)+'. התאמתי את הלוק (אירוע: '+esc(L.evl)+').</p>'
       +'<iframe class="locmap" title="מפה" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox='+bb+'&amp;layer=mapnik&amp;marker='+L.lat+'%2C'+L.lon+'"></iframe>'
       +'<button class="btn" data-a="locClear">ביטול המקום</button></div>';
   }
