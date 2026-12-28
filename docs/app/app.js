@@ -1046,7 +1046,7 @@ for(var i=1;i<=9;i++)css+=P+'.gi2:nth-child('+i+'),'+P+'.lcard:nth-child('+i+'){
 var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
 })();
 (function(){
-var SER="'Frank Ruhl Libre','Times New Roman',serif";
+var SER="'Narkiss Text','Frank Ruhl Libre','Times New Roman',serif";
 var c='.hero{--bg:#F7F7F5;--ink:#161616;--ink-2:#77746E;--line:rgba(22,22,22,.28);background:#F7F7F5!important}.hero:after{display:none!important}'
 +'.hero .hud{justify-content:center;padding-block:22px 0;border-bottom:1px solid rgba(22,22,22,.14);margin:0 16px;padding-inline:0;padding-bottom:14px;left:0;right:0}.hero .hud .pill{position:absolute;inset-inline-end:0;top:20px;font-family:'+SER+';font-size:12px;letter-spacing:.12em}'
 +'.hero .wordmark{font-family:'+SER+';font-weight:500;font-size:15px;letter-spacing:.5em;text-transform:uppercase;margin-inline-end:-.5em}'

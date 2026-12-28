@@ -1,3 +1,8 @@
+@font-face{font-family:'Narkiss Text';font-weight:400;font-display:swap;src:url(fonts/NarkissText-Regular.woff2) format('woff2')}
+@font-face{font-family:'Narkiss Text';font-weight:700;font-display:swap;src:url(fonts/NarkissText-Bold.woff2) format('woff2')}
+@font-face{font-family:'Canela HLAR';font-weight:300;font-display:swap;src:url(fonts/CanelaHLAR-Light.woff2) format('woff2')}
+@font-face{font-family:'Canela HLAR';font-weight:400;font-display:swap;src:url(fonts/CanelaHLAR-Regular.woff2) format('woff2')}
+@font-face{font-family:'Canela HLAR';font-weight:500;font-display:swap;src:url(fonts/CanelaHLAR-Medium.woff2) format('woff2')}
 
 /* Layout: the 3D avatar fills the screen with a bottom dock leading into the wardrobe. Wardrobe has two views: a vertical scrolling index and a free-pan rack. Paper white, black ink, one red accent, taken from the reference collages. */
 :root{
@@ -203,3 +208,7 @@ input[type=text]::placeholder{color:var(--ink-2)}
 .lookcap{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:78%;z-index:5;pointer-events:none;margin:0;text-align:center;font-size:13px;line-height:1.4;color:var(--ink);opacity:.8;padding:0 14px}
 
 .locbtn{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);z-index:9;pointer-events:auto;min-height:36px;padding:0 22px;border:1px solid #161616;background:#fff;color:#161616;font:500 14px inherit;border-radius:0}
+
+:root{--font-display:'Canela HLAR','Narkiss Text',serif;--font-body:'Narkiss Text','Canela HLAR',serif}
+body,button,input,select,textarea{font-family:var(--font-body)}
+h1,h2,h3,.t,.wordmark,.onb h1,.hero .hud .wordmark,.hero .hud .wordmark *{font-family:'Canela HLAR','Narkiss Text',serif!important;font-weight:400}
