@@ -2325,68 +2325,89 @@ render();
 })();
 
 
-/* ---------- manual edit mode: text, size, colour, move, hide ---------- */
+/* ---------- manual edit mode: any element — text, size, colour, background, move, scale, hide ---------- */
 (function(){
 var KEY='wardrop.edits',E={},on=false,sel=null,selK=null,busy=false,tm=null;
 try{E=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(E))}catch(e){}}
 function own(el){for(var n=el.firstChild;n;n=n.nextSibling)if(n.nodeType===3&&n.nodeValue.trim())return true;return false}
+function path(el){var p=[];while(el&&el!==document.body&&el.parentElement){var i=1,s=el;while((s=s.previousElementSibling))i++;p.unshift(el.tagName.toLowerCase()+':nth-child('+i+')');el=el.parentElement}return 'body>'+p.join('>')}
+function skip(el){return !el||el===document.body||el===document.documentElement||(el.closest&&el.closest('#edtb,#edbtn,script,style,head'))}
 function keyOf(el){
-  if(!el||el.closest('#edtb,#edtg,script,style,svg'))return null;
+  if(skip(el))return null;
   if(el.tagName==='IMG'){return 'i:'+(el.getAttribute('src')||'').slice(-40)}
   if(el.children.length===0&&own(el)){if(el.__o===undefined)el.__o=el.textContent.trim();return 't:'+el.__o}
-  return null;
+  return 'p:'+path(el);
 }
-function applyOne(el){
-  var k=keyOf(el);if(!k)return;var e=E[k];
-  if(!e){if(el.__ed){el.style.cssText=el.__ed;el.__ed=null}return}
+function applyEntry(el,e){
   if(el.__ed==null)el.__ed=el.style.cssText;
   if(e.t!=null&&el.children.length===0&&el.textContent!==e.t)el.textContent=e.t;
   var st=el.style;
   if(e.fs)st.setProperty('font-size',e.fs+'px','important');
-  if(e.col)st.setProperty('color',e.col,'important');
-  if(e.dx||e.dy){st.setProperty('transform','translate('+(e.dx||0)+'px,'+(e.dy||0)+'px)','important');st.position=st.position||'relative'}
-  if(e.hide){if(on){st.opacity='.25'}else st.setProperty('display','none','important')}else if(on&&st.opacity==='0.25')st.opacity='';
+  if(e.col){st.setProperty('color',e.col,'important');st.setProperty('stroke',e.col,'important')}
+  if(e.bg)st.setProperty('background',e.bg,'important');
+  if(e.dx||e.dy||e.sc){st.setProperty('transform','translate('+(e.dx||0)+'px,'+(e.dy||0)+'px) scale('+(e.sc||1)+')','important');if(getComputedStyle(el).position==='static')st.position='relative'}
+  if(e.hide){if(on)st.setProperty('opacity','.25','important');else st.setProperty('display','none','important')}
 }
 function applyAll(){
-  if(busy)return;busy=true;try{[].forEach.call(document.body.querySelectorAll('*'),applyOne)}finally{setTimeout(function(){busy=false},0)}
+  if(busy)return;busy=true;
+  try{
+    var any=Object.keys(E).length;if(!any)return;
+    [].forEach.call(document.body.querySelectorAll('*'),function(el){
+      if(skip(el))return;
+      var k=(el.tagName==='IMG'||(el.children.length===0&&own(el)))?keyOf(el):null;
+      if(k&&E[k])applyEntry(el,E[k]);
+    });
+    Object.keys(E).forEach(function(k){if(k.charAt(0)!=='p')return;var el=null;try{el=document.querySelector(k.slice(2))}catch(x){}if(el)applyEntry(el,E[k])});
+  }finally{setTimeout(function(){busy=false},0)}
 }
 var mo=new MutationObserver(function(){if(busy)return;clearTimeout(tm);tm=setTimeout(applyAll,60)});
 mo.observe(document.body,{childList:true,subtree:true,characterData:true});
-var css=document.createElement('style');css.textContent='#edbtn{position:fixed;bottom:3px;left:70px;z-index:99990;min-height:26px;padding:0 10px;opacity:.85;border:1px solid #111;background:#fff;color:#111;font:500 13px inherit;border-radius:0}body.wdedit .edsel{outline:2px dashed #e0245e!important;outline-offset:2px}#edtb{position:fixed;left:0;right:0;bottom:0;z-index:99995;background:#fff;border-top:1px solid #111;padding:10px 12px;display:none;flex-direction:column;gap:8px;direction:rtl;font-size:13px}body.wdedit #edtb{display:flex}#edtb .r{display:flex;gap:6px;flex-wrap:wrap;align-items:center}#edtb button{min-height:34px;min-width:34px;padding:0 10px;border:1px solid #111;background:#fff;color:#111;font:inherit;border-radius:0}#edtb input[type=text]{flex:1;min-height:34px;padding:0 8px;border:1px solid #999;font:inherit;color:#111;background:#fff}#edtb input[type=color]{width:40px;height:34px;padding:0;border:1px solid #111}';
+var css=document.createElement('style');css.textContent='#edbtn{position:fixed;bottom:3px;left:70px;z-index:99990;min-height:26px;padding:0 10px;opacity:.85;border:1px solid #111;background:#fff;color:#111;font:500 13px inherit;border-radius:0}body.wdedit .edsel{outline:2px dashed #e0245e!important;outline-offset:2px}#edtb{position:fixed;left:0;right:0;bottom:0;z-index:99995;background:#fff;border-top:1px solid #111;padding:10px 12px;display:none;flex-direction:column;gap:8px;direction:rtl;font-size:13px;max-height:45vh;overflow:auto}body.wdedit.wdsel #edtb{display:flex}#edbar{position:fixed;top:0;left:0;right:0;z-index:99994;background:#111;color:#fff;font-size:13px;padding:8px 12px;display:none;justify-content:space-between;align-items:center;direction:rtl}body.wdedit:not(.wdsel) #edbar{display:flex}#edbar button{border:1px solid #fff;background:transparent;color:#fff;min-height:30px;padding:0 12px;font:inherit}#edtb .r{display:flex;gap:6px;flex-wrap:wrap;align-items:center}#edtb button{min-height:34px;min-width:34px;padding:0 10px;border:1px solid #111;background:#fff;color:#111;font:inherit;border-radius:0}#edtb input[type=text]{flex:1;min-height:34px;padding:0 8px;border:1px solid #999;font:inherit;color:#111;background:#fff}#edtb input[type=color]{width:40px;height:34px;padding:0;border:1px solid #111}body.wdedit{padding-bottom:0}';
 document.head.appendChild(css);
 var btn=document.createElement('button');btn.id='edbtn';btn.textContent='✎ עריכה';document.body.appendChild(btn);
-var tb=document.createElement('div');tb.id='edtb';tb.innerHTML='<div class="r"><span id="edhint">לחצי על טקסט או תמונה כדי לערוך</span></div><div class="r" id="edrow1"><input type="text" id="edtxt" placeholder="טקסט"></div><div class="r" id="edrow2"><button data-e="fs-">A−</button><button data-e="fs+">A+</button><input type="color" id="edcol" value="#111111"><button data-e="l">◀</button><button data-e="r">▶</button><button data-e="u">▲</button><button data-e="d">▼</button><button data-e="hide">הסתרה</button><button data-e="reset">איפוס</button><button data-e="done">סיום</button></div>';
+var tb=document.createElement('div');tb.id='edtb';tb.innerHTML='<div class="r"><span id="edhint">לחצי על כל אלמנט כדי לערוך אותו</span></div><div class="r" id="edrow1"><input type="text" id="edtxt" placeholder="טקסט"></div><div class="r"><button data-e="up">⬆ אלמנט אב</button><button data-e="sc-">הקטנה</button><button data-e="sc+">הגדלה</button><button data-e="fs-" id="edfs1">A−</button><button data-e="fs+" id="edfs2">A+</button><span>טקסט</span><input type="color" id="edcol" value="#111111"><span>רקע</span><input type="color" id="edbg" value="#ffffff"></div><div class="r"><button data-e="l">◀</button><button data-e="r">▶</button><button data-e="u">▲</button><button data-e="d">▼</button><button data-e="hide">הסתרה</button><button data-e="reset">איפוס</button><button data-e="resetall">איפוס הכול</button><button data-e="done">סיום</button></div>';
 document.body.appendChild(tb);
+var bar=document.createElement('div');bar.id='edbar';bar.innerHTML='<span>מצב עריכה: לחצי על כל אלמנט</span><button id="edbarx">סיום</button>';document.body.appendChild(bar);document.getElementById('edbarx').addEventListener('click',function(){setOn(false)});
 function ent(){if(!selK)return null;return E[selK]||(E[selK]={})}
-function setOn(v){on=v;document.body.classList.toggle('wdedit',v);btn.style.display=v?'none':'';if(!v){if(sel)sel.classList.remove('edsel');sel=null;selK=null}applyAll()}
+function setOn(v){on=v;if(!v)document.body.classList.remove('wdsel');document.body.classList.toggle('wdedit',v);btn.style.display=v?'none':'';if(!v){if(sel)sel.classList.remove('edsel');sel=null;selK=null}
+  [].forEach.call(document.querySelectorAll('[style*="opacity: 0.25"]'),function(x){x.style.removeProperty('opacity')});applyAll()}
 btn.addEventListener('click',function(){setOn(true)});
-function pick(el){
-  var k=null;while(el&&el!==document.body){k=keyOf(el);if(k)break;el=el.parentElement}
-  if(!k)return;
-  if(sel)sel.classList.remove('edsel');sel=el;selK=k;el.classList.add('edsel');
-  var t=document.getElementById('edtxt');var isT=k.charAt(0)==='t';
+function show(el){
+  var k=keyOf(el);if(!k)return;
+  if(sel)sel.classList.remove('edsel');sel=el;selK=k;el.classList.add('edsel');document.body.classList.add('wdsel');
+  var isT=k.charAt(0)==='t';
   document.getElementById('edrow1').style.display=isT?'flex':'none';
-  t.value=isT?el.textContent:'';document.getElementById('edhint').textContent=isT?'עריכת טקסט':'עריכת תמונה';
+  document.getElementById('edtxt').value=isT?el.textContent:'';
+  document.getElementById('edhint').textContent=(isT?'טקסט: ':k.charAt(0)==='i'?'תמונה: ':'אלמנט: ')+el.tagName.toLowerCase()+(el.className&&typeof el.className==='string'?'.'+el.className.split(' ')[0]:'');
+  var rr=el.getBoundingClientRect(),low=(rr.top+rr.height/2)>innerHeight*.5;tb.style.top=low?'0':'auto';tb.style.bottom=low?'auto':'0';tb.style.borderTop=low?'0':'1px solid #111';tb.style.borderBottom=low?'1px solid #111':'0';
   var cs=getComputedStyle(el);
-  try{var m=/rgb\((\d+), (\d+), (\d+)/.exec(cs.color);if(m)document.getElementById('edcol').value='#'+[1,2,3].map(function(i){return ('0'+(+m[i]).toString(16)).slice(-2)}).join('')}catch(e){}
+  function hex(c){var m=/rgba?\((\d+), (\d+), (\d+)/.exec(c);return m?'#'+[1,2,3].map(function(i){return ('0'+(+m[i]).toString(16)).slice(-2)}).join(''):null}
+  var h=hex(cs.color);if(h)document.getElementById('edcol').value=h;
+  h=hex(cs.backgroundColor);if(h)document.getElementById('edbg').value=h;
 }
 document.addEventListener('click',function(e){
   if(!on)return;
-  if(e.target.closest&&e.target.closest('#edtb'))return;
-  e.preventDefault();e.stopImmediatePropagation();pick(e.target);
+  if(e.target.closest&&e.target.closest('#edtb,#edbar'))return;
+  e.preventDefault();e.stopImmediatePropagation();
+  var t=e.target;if(t.ownerSVGElement)t=t.ownerSVGElement;show(t);
 },true);
-['pointerdown','touchstart','mousedown'].forEach(function(n){document.addEventListener(n,function(e){if(on&&!(e.target.closest&&e.target.closest('#edtb')))e.stopPropagation()},true)});
+['pointerdown','touchstart','mousedown','pointerup','touchend','mouseup'].forEach(function(n){document.addEventListener(n,function(e){if(on&&!(e.target.closest&&e.target.closest('#edtb,#edbar')))e.stopPropagation()},true)});
 document.getElementById('edtxt').addEventListener('input',function(){var e=ent();if(!e||!sel)return;e.t=this.value;save();busy=true;sel.textContent=this.value;setTimeout(function(){busy=false},0)});
 document.getElementById('edcol').addEventListener('input',function(){var e=ent();if(!e)return;e.col=this.value;save();applyAll()});
+document.getElementById('edbg').addEventListener('input',function(){var e=ent();if(!e)return;e.bg=this.value;save();applyAll()});
 tb.addEventListener('click',function(ev){
   var b=ev.target.closest('[data-e]');if(!b)return;var c=b.getAttribute('data-e');
   if(c==='done'){setOn(false);return}
+  if(c==='resetall'){if(confirm('לאפס את כל העריכות?')){E={};save();location.reload()}return}
+  if(c==='up'){if(sel&&sel.parentElement&&sel.parentElement!==document.body)show(sel.parentElement);return}
   if(!selK||!sel)return;var e=ent();
-  if(c==='reset'){delete E[selK];save();var s=sel;s.style.cssText=s.__ed||'';s.__ed=null;if(selK.charAt(0)==='t')s.textContent=s.__o;return}
+  if(c==='reset'){delete E[selK];save();var s0=sel;s0.style.cssText=s0.__ed||'';s0.__ed=null;if(selK.charAt(0)==='t'&&s0.__o!==undefined)s0.textContent=s0.__o;return}
   var cur=parseFloat(getComputedStyle(sel).fontSize)||14;
-  if(c==='fs+')e.fs=Math.min(80,(e.fs||cur)+1);
-  if(c==='fs-')e.fs=Math.max(8,(e.fs||cur)-1);
+  if(c==='fs+')e.fs=Math.min(120,(e.fs||cur)+1);
+  if(c==='fs-')e.fs=Math.max(6,(e.fs||cur)-1);
+  if(c==='sc+')e.sc=Math.min(4,+((e.sc||1)+.05).toFixed(2));
+  if(c==='sc-')e.sc=Math.max(.2,+((e.sc||1)-.05).toFixed(2));
   if(c==='l')e.dx=(e.dx||0)-6;if(c==='r')e.dx=(e.dx||0)+6;if(c==='u')e.dy=(e.dy||0)-6;if(c==='d')e.dy=(e.dy||0)+6;
   if(c==='hide')e.hide=!e.hide;
   save();applyAll();
