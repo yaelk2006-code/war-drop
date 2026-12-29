@@ -1,4 +1,4 @@
-window.WD_DOLL=false; /* true = show the avatar on the home screen again */
+window.WD_DOLL=/[?&]doll\b/.test(location.search); /* avatar is off; add ?doll to the address to preview it, or set true to bring it back */
 document.documentElement.classList.toggle('no-doll',!window.WD_DOLL);
 /* war-drop closet library. To add an item: put its photos in closet/ and add one line here.
    img = front photo shown in the closet; views = [label, photo] pairs shown inside the item. */
