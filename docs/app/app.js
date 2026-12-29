@@ -882,7 +882,7 @@ function tuneSheetHTML(){
 function viewerHTML(it){
   var V=it.views||[['חזית',it.img]];
   return '<div class="iv"><div class="ivt">'+V.map(function(v){return '<div class="ivs'+(v[0]==='תקריב'?' full':'')+'" tabindex="0" role="button" aria-label="'+esc(v[0])+'. לחיצה להגדלה"><img src="'+esc(v[1])+'" alt="'+esc(it.name+', '+v[0])+'" draggable="false"></div>'}).join('')+'</div>'
-    +(V.length>1?'<div class="ivb" role="group" aria-label="זווית">'+V.map(function(v,i){return '<button data-iv="'+i+'" aria-pressed="'+(!i)+'">'+esc(v[0])+'</button>'}).join('')+'</div>':'')+'</div>';
+    +(V.length>1?'<button class="iva r" data-iva="-1" aria-label="התמונה הקודמת" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button class="iva l" data-iva="1" aria-label="התמונה הבאה"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>':'')+'</div>';
 }
 function viewSheetHTML(){
   var it=S.closet.filter(function(i){return i.id===S.viewId})[0];if(!it)return '';

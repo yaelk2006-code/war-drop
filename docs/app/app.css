@@ -234,7 +234,9 @@ h1,h2,h3,.t,.wordmark,.onb h1,.hero .hud .wordmark,.hero .hud .wordmark *{font-f
 body:has(.sheet-wrap):not(.edon) #edbtn{display:none}
 .ivs.z{cursor:grab;touch-action:none}.ivs.z:active img{transition:none}
 .ivs:focus-visible{outline:2px solid var(--ink);outline-offset:-3px}
-.ivb{display:flex;justify-content:center;gap:22px}
-.ivb button{min-height:40px;padding:0 4px;border:0;border-bottom:1px solid transparent;background:none;color:var(--ink-2);font:inherit;font-size:14px;cursor:pointer}
-.ivb button[aria-pressed="true"]{color:var(--ink);border-bottom-color:var(--ink)}
+.iv{position:relative}
+.iva{position:absolute;top:50%;width:48px;height:64px;margin-top:-32px;border:0;padding:0;background:none;display:grid;place-items:center;cursor:pointer;z-index:2}
+.iva.l{left:4px}.iva.r{right:4px}
+.iva svg{width:26px;height:26px;fill:none;stroke:#111;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 2px #fff)}
+.iva:disabled{visibility:hidden}
 @media (prefers-reduced-motion:reduce){.ivs img{transition:none}}
