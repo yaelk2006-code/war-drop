@@ -231,3 +231,8 @@ html body .phone .sheet{border-bottom-left-radius:0!important;border-bottom-righ
 html body .phone .gi2 img,html body .phone .thumb img{border-radius:10px!important}
 html body .phone label:has(input[type=file]),html body .phone .onb label,html body .phone .onb input:not([type=range]),html body .phone .onb select{border-radius:10px!important}
 html body .phone label.search{border-radius:0!important}
+
+/* small look previews move toward the centre; heart + rotate sit at the outer edge */
+html body .phone .hero .ghosts{padding-inline:46px!important;box-sizing:border-box!important}
+html body .phone .hero .stagebox .favb{left:12px!important;bottom:62px!important}
+html body .phone .hero .stagebox .bmrot{left:10px!important;bottom:30px!important}
