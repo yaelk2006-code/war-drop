@@ -105,3 +105,11 @@ html body .phone .cloud .cb img{filter:brightness(1.0667)}
 /* opening screen: the line sits right under the logo */
 html body .onb .ob-wm{margin-bottom:-12px!important}
 html body .onb .ob-wm+.sub{line-height:1.2!important}
+
+/* onboarding: step counter + bar start at the right edge, aligned with "דלגי על הכול"; back button goes to the left */
+html body .phone .ob-top>span[style]{display:none!important}
+html body .phone .ob-top .ob-back{order:3}
+html body .phone .ob-top .ob-prog{order:1;text-align:start}
+
+/* onboarding: no hairlines between the rows */
+html body .phone .ob-row{border:0!important}
