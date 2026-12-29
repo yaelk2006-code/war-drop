@@ -218,9 +218,9 @@ input[type=text]::placeholder{color:var(--ink-2)}
 
 .locbtn{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);z-index:9;pointer-events:auto;min-height:36px;padding:0 22px;border:1px solid #161616;background:#f0f0f0;color:var(--txt);font:500 14px inherit;border-radius:0}
 
-:root{--font-display:'WD Hadash','Canela HLAR','Narkiss Text',serif;--font-body:'WD Hadash','Narkiss Text','Canela HLAR',serif}
+:root{--font-display:'Canela HLAR','Narkiss Text',serif;--font-body:'WD Hadash','Narkiss Text','Canela HLAR',serif}
 body,button,input,select,textarea{font-family:var(--font-body)}
-h1,h2,h3,.t,.wordmark,.onb h1,.hero .hud .wordmark,.hero .hud .wordmark *{font-family:'WD Hadash','Canela HLAR','Narkiss Text',serif!important;font-weight:400}
+h1,h2,h3,.t,.wordmark,.onb h1,.hero .hud .wordmark,.hero .hud .wordmark *{font-family:'Canela HLAR','Narkiss Text',serif!important;font-weight:400}
 
 /* scattered closet: 3D cloud (cloud.js) */
 .cloud{position:relative;direction:ltr;height:clamp(420px,62vh,660px);margin-inline:-16px;overflow:hidden;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;isolation:isolate}
@@ -268,3 +268,7 @@ body:has(.sheet-wrap):not(.edon) #edbtn{display:none}
 /* no-doll: the avatar is off for now (WD_DOLL in library.js) */
 .no-doll .stagebox>:is(#wdnew,#wd3d,#wd3dmsg,.photoav,.av3d,.ghosts,.sarr2,.favb,canvas,svg){display:none!important}
 .no-doll .lkov svg{display:none!important}
+
+/* the look sentence: huge Canela, one word per line, on the right and behind the doll. --n = lines, --m = letters in the longest word */
+.lookcap.big{container-type:size;top:34px;bottom:6px;left:18px;right:18px;width:auto;transform:none;padding:0;z-index:0;opacity:1;text-align:right;direction:rtl;overflow:visible}
+.phone .hero .lookcap.big span{display:block;font-family:'Canela HLAR','Narkiss Text',serif!important;font-weight:700!important;letter-spacing:-.02em!important;font-size:min(calc(100cqh/var(--n)/.86),calc(100cqw/var(--m)/.5));line-height:.86;white-space:nowrap}
