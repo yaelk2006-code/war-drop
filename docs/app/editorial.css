@@ -183,11 +183,7 @@ html body .phone .hero .stagebox .favb svg{width:20px!important;height:20px!impo
 /* doll rotate handle */
 html body .phone .hero .stagebox .bmrot{position:absolute;z-index:6;right:18px;left:auto;bottom:10px;width:34px;height:34px;border:0;border-radius:50%;background:none;color:var(--txt);opacity:.7;display:grid;place-items:center;padding:0;touch-action:none;cursor:ew-resize}
 
-/* wardrobe: "manual build" bigger, own line at the right, above the search */
-html body .phone [data-a=buildOpen]{font-size:20px!important;font-weight:500!important;min-height:44px!important}
-html body .phone :has(>[data-a=buildOpen]){flex-wrap:wrap!important}
-html body .phone :has(>[data-a=buildOpen])>[data-a=buildOpen]{order:-5!important;flex:0 0 100%!important;justify-content:flex-start!important;text-align:right!important}
-
-/* heart and rotate handle: one under the other, bottom-left of the doll */
-html body .phone .hero .stagebox .favb{bottom:46px!important;left:18px!important}
-html body .phone .hero .stagebox .bmrot{right:auto!important;left:16px!important;bottom:10px!important;translate:none!important}
+/* wardrobe: "manual build" bigger, on the right, above the search */
+html body .phone:not(:has(.onb)) [data-a=buildOpen].btn{font-size:20px!important;font-weight:500!important;min-height:44px!important}
+html body .phone:not(:has(.onb)) .row:has(>[data-a=buildOpen]){flex:0 0 100%!important;order:-5!important;justify-content:flex-start!important;margin-bottom:4px!important}
+html body .phone:not(:has(.onb)) .row:has(>.row>[data-a=buildOpen]){flex-wrap:wrap!important}
