@@ -291,3 +291,5 @@ html body .phone .evc[aria-pressed=true],html body .phone .chip[aria-pressed=tru
 html body .phone .evc{border:1px solid transparent}
 html body #edbtn{border-color:#6b1b05!important;color:#6b1b05!important;background:#f0f0f0!important;border-radius:10px!important}
 html body .phone .sw[aria-pressed=true]{outline-color:#6b1b05!important}
+/* onboarding next button: no frame, text right beside the arrow at the left edge */
+html body .phone .onb .ob-go{border:0!important;border-top:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;justify-content:flex-end!important;gap:14px!important;padding-inline:0!important}
