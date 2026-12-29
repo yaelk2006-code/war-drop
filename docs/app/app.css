@@ -1,3 +1,11 @@
+/* Narkiss Hadash is read from the viewer's own computer (trial files are not published). With a web licence: add url(fonts/...) to each line. */
+@font-face{font-family:'WD Hadash';font-weight:200;src:local('Narkiss Hadash Extralight'),local('NarkissHadash-Extralight'),local('Narkiss Hadash TRIAL Extralight'),local('NarkissHadashTRIAL-Extralight')}
+@font-face{font-family:'WD Hadash';font-weight:300;src:local('Narkiss Hadash Light'),local('NarkissHadash-Light'),local('Narkiss Hadash TRIAL Light'),local('NarkissHadashTRIAL-Light')}
+@font-face{font-family:'WD Hadash';font-weight:400;src:local('Narkiss Hadash Regular'),local('NarkissHadash-Regular'),local('Narkiss Hadash TRIAL Regular'),local('NarkissHadashTRIAL-Regular')}
+@font-face{font-family:'WD Hadash';font-weight:500;src:local('Narkiss Hadash Medium'),local('NarkissHadash-Medium'),local('Narkiss Hadash TRIAL Medium'),local('NarkissHadashTRIAL-Medium')}
+@font-face{font-family:'WD Hadash';font-weight:600;src:local('Narkiss Hadash Semibold'),local('NarkissHadash-Semibold'),local('Narkiss Hadash TRIAL Semibold'),local('NarkissHadashTRIAL-Semibold')}
+@font-face{font-family:'WD Hadash';font-weight:700;src:local('Narkiss Hadash Bold'),local('NarkissHadash-Bold'),local('Narkiss Hadash TRIAL Bold'),local('NarkissHadashTRIAL-Bold')}
+@font-face{font-family:'WD Hadash';font-weight:800;src:local('Narkiss Hadash Heavy'),local('NarkissHadash-Heavy'),local('Narkiss Hadash TRIAL Heavy'),local('NarkissHadashTRIAL-Heavy')}
 @font-face{font-family:'Narkiss Text';font-weight:400;font-display:swap;src:url(fonts/NarkissText-Regular.woff2) format('woff2')}
 @font-face{font-family:'Narkiss Text';font-weight:700;font-display:swap;src:url(fonts/NarkissText-Bold.woff2) format('woff2')}
 @font-face{font-family:'Canela HLAR';font-weight:300;font-display:swap;src:url(fonts/CanelaHLAR-Light.woff2) format('woff2')}
@@ -210,9 +218,9 @@ input[type=text]::placeholder{color:var(--ink-2)}
 
 .locbtn{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);z-index:9;pointer-events:auto;min-height:36px;padding:0 22px;border:1px solid #161616;background:#f0f0f0;color:var(--txt);font:500 14px inherit;border-radius:0}
 
-:root{--font-display:'Canela HLAR','Narkiss Text',serif;--font-body:'Narkiss Text','Canela HLAR',serif}
+:root{--font-display:'WD Hadash','Canela HLAR','Narkiss Text',serif;--font-body:'WD Hadash','Narkiss Text','Canela HLAR',serif}
 body,button,input,select,textarea{font-family:var(--font-body)}
-h1,h2,h3,.t,.wordmark,.onb h1,.hero .hud .wordmark,.hero .hud .wordmark *{font-family:'Canela HLAR','Narkiss Text',serif!important;font-weight:400}
+h1,h2,h3,.t,.wordmark,.onb h1,.hero .hud .wordmark,.hero .hud .wordmark *{font-family:'WD Hadash','Canela HLAR','Narkiss Text',serif!important;font-weight:400}
 
 /* scattered closet: 3D cloud (cloud.js) */
 .cloud{position:relative;direction:ltr;height:clamp(420px,62vh,660px);margin-inline:-16px;overflow:hidden;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;isolation:isolate}
@@ -241,3 +249,18 @@ body:has(.sheet-wrap):not(.edon) #edbtn{display:none}
 .iva svg{width:26px;height:26px;fill:none;stroke:var(--txt);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 3px #f0f0f0) drop-shadow(0 0 2px #f0f0f0)}
 .iva:disabled{visibility:hidden}
 @media (prefers-reduced-motion:reduce){.ivs img{transition:none}}
+
+/* logo */
+.wdl{display:block;height:100%;width:auto;fill:currentColor!important;stroke:none!important}
+.wordmark,.hero .hud .wordmark{height:34px!important;color:var(--txt)}
+.ob-wm{height:104px;color:var(--txt);display:flex;justify-content:center;margin-bottom:10px!important}
+.phone .hero .hudtags{translate:0 -24px!important}
+#top .pill{padding-inline:0!important}
+
+/* headings sit tight on the line under them */
+.ob-body h1{line-height:1.05}
+.ob-body h1:not(.ob-wm)+p.sub{margin-top:-13px;line-height:1.3}
+.ob-row{padding-block:15px!important}
+.ob-row b{margin-bottom:0!important;line-height:1.15}
+.ob-row span{display:block;line-height:1.25!important}
+.phone .gi2 .nm{font-family:var(--font-body)!important;font-style:normal!important;letter-spacing:0!important;word-spacing:0!important;font-size:13px!important;line-height:1.25}
