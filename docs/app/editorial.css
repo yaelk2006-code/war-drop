@@ -188,7 +188,7 @@ html body .phone:not(:has(.onb)) .row:has(>[data-a=buildOpen]){flex:0 0 100%!imp
 html body .phone:not(:has(.onb)) .row:has(>.row>[data-a=buildOpen]){flex-wrap:wrap!important}
 
 /* notifications: palette brown, no black */
-html body .phone .toast{background:#6b1b05!important;color:#f0f0f0!important;border-radius:14px!important}
+html body #toast.old{background:#6b1b05!important;color:#f0f0f0!important;border-radius:14px!important}
 
 /* heart + rotate handle one under the other, bottom-left, above the small look previews */
 html body .phone .hero .stagebox .favb{bottom:176px!important;left:18px!important;right:auto!important}
@@ -264,3 +264,6 @@ html body .phone .evc.evplace{flex:0 0 100%!important;width:62%!important;max-wi
 html body .phone:not(:has(.onb)) .row:has(>[data-a=buildOpen])>.btn{font-size:15px!important;padding:6px 14px!important;min-height:32px!important;border:1px solid rgba(107,27,5,.35)!important;border-radius:10px!important;opacity:.9}
 html body .phone:not(:has(.onb)) .row:has(>[data-a=buildOpen]){gap:6px!important;margin-bottom:4px!important}
 html body .phone .evc.evplace{grid-column:1/-1!important;justify-self:center!important;width:62%!important;max-width:260px!important;margin:10px 0 0!important}
+
+/* pop-up messages: light, elegant, thin brown line */
+html body #toast,html body .toast{background:#f0f0f0!important;color:#6b1b05!important;border:1px solid rgba(107,27,5,.35)!important;border-radius:999px!important;box-shadow:0 6px 22px rgba(107,27,5,.12)!important;font-family:'Narkiss Text',serif!important;font-weight:400!important;font-size:15px!important;letter-spacing:.02em;padding:9px 22px!important;width:max-content!important;max-width:86%!important;inset-inline:0!important;margin-inline:auto!important}
