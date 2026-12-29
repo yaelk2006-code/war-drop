@@ -286,3 +286,8 @@ html body .phone .hero .hudtags .hrow{margin:0!important;padding:0!important;lin
 html body .phone .hero .hudtags .hrow .tag{line-height:1.15!important}
 html body .phone .hero .hudtags{inset-inline-start:18px!important;inset-inline-end:auto!important;width:calc(100% - 48px)!important}
 html body .phone .cntline{font-size:12px!important;opacity:.55!important;margin:2px 0 -6px!important;text-align:start}
+/* no black frames: selected chips and the edit button use the brown */
+html body .phone .evc[aria-pressed=true],html body .phone .chip[aria-pressed=true]{border-color:#6b1b05!important;color:#6b1b05!important}
+html body .phone .evc{border:1px solid transparent}
+html body #edbtn{border-color:#6b1b05!important;color:#6b1b05!important;background:#f0f0f0!important;border-radius:10px!important}
+html body .phone .sw[aria-pressed=true]{outline-color:#6b1b05!important}
