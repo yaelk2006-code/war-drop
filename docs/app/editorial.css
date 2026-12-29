@@ -171,3 +171,7 @@ html body .phone .cviews{flex-direction:column!important;align-items:flex-start!
 html body .phone .cviews button{padding:6px 0 0!important;min-height:28px!important}
 html body .phone .cviews button span{display:none}
 html body .phone .cviews button[aria-pressed=true] span{display:inline}
+
+/* home row: date and temperature together on the right */
+html body .phone .hero .hudtags .hrow{justify-content:flex-start!important;gap:14px!important}
+html body .phone .hero .hudtags .hrow .tag.num{text-align:right!important}
