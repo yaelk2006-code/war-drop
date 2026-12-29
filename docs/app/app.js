@@ -1456,11 +1456,8 @@ body.grunge h1,body.grunge h2,body.grunge h3,body.grunge .t,body.grunge .hgreet,
 body.grunge h1,body.grunge h2,body.grunge h3,body.grunge .t,body.grunge .hgreet,body.grunge .hudtags *,body.grunge .dock button,body.grunge nav button,body.grunge .evc,body.grunge .chip{text-shadow:none}`;
 try{var sv=document.createElementNS('http://www.w3.org/2000/svg','svg');sv.setAttribute('width','0');sv.setAttribute('height','0');sv.style.position='absolute';sv.innerHTML='<filter id="wdrough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.2" xChannelSelector="R" yChannelSelector="G"/></filter>';document.body.appendChild(sv)}catch(_){}
 var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
-var on=false;try{on=localStorage.getItem('wd_style')==='g'}catch(_){}
-if(on)document.body.classList.add('grunge');
-var s=document.createElement('button');s.textContent='v102 · סגנון';s.style.cssText='position:fixed;left:4px;bottom:0;font:9px sans-serif;color:#888;background:none;border:0;padding:6px;z-index:99999;cursor:pointer';
-s.addEventListener('click',function(e){e.stopPropagation();document.body.classList.toggle('grunge');try{localStorage.setItem('wd_style',document.body.classList.contains('grunge')?'g':'')}catch(_){}});
-document.body.appendChild(s)})();
+try{localStorage.removeItem('wd_style')}catch(_){}
+})();
 function ctrX(r){return r.left+r.width/2}
 function cleanAll(){try{document.querySelectorAll('.hero .gh,.hero .photoav,.hero .av3d,.hero .gh img').forEach(function(e){['translate','scale','filter','opacity','transform-origin','transition'].forEach(function(p){e.style.removeProperty(p)});(e.getAnimations?e.getAnimations():[]).forEach(function(a){try{a.cancel()}catch(_){}})});document.body.classList.remove('dragswap')}catch(_){}}
 window.__cleanDrag=cleanAll;
