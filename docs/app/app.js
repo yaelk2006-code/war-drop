@@ -1815,7 +1815,7 @@ function onbHTML(){
     h+='<div class="ob-check">'+oi('check')+'</div><h1 class="ob-c">הכל מוכן'+(p.name?', '+esc(p.name):'')+'</h1><p class="sub ob-c">הכנתי לך את ההצעה הראשונה.</p>';
   }
   h+='</div><button class="ob-go"'+(dis&&!skip?' disabled':'')+' data-a="'+(key==='done'?'onbDone':'onbNext')+'"><span>'+go+'</span><svg viewBox="0 0 64 14" aria-hidden="true"><path d="M64 7H1M7 1L1 7l6 6"/></svg></button>';
-  if(skip)h+='<button class="ob-skip" data-a="onbSkip">דלגי בינתיים</button>';
+  
   return h+'</div>';
 }
 function onbPhoto(file){

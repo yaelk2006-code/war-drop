@@ -155,3 +155,9 @@ html body .phone .chips.eyegrid .chip{width:100%!important;justify-content:cente
 
 /* full-body photo step: centred title and note */
 html body .onb h1.ob-c,html body .onb p.sub.ob-c{text-align:center!important;margin-inline:auto!important;width:100%!important}
+
+/* note sits tight under the title; "skip for now" removed */
+html body .onb h1.ob-c{margin-bottom:2px!important}
+html body .onb h1.ob-c+p.sub{margin-top:0!important;margin-bottom:18px!important}
+html body .phone .ob-skip{display:none!important}
+html body .onb h1.ob-c+p.sub{margin-top:-14px!important}
