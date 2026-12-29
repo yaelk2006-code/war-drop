@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="he">
+<head>
+<meta charset="utf-8">
+<base href="../../app/">
+<script>(function(){var P=Storage.prototype,k='v14:',g=P.getItem,s=P.setItem,r=P.removeItem;P.getItem=function(a){return g.call(this,k+a)};P.setItem=function(a,b){return s.call(this,k+a,b)};P.removeItem=function(a){return r.call(this,k+a)}})();</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>war-drop גרסה 14</title>
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-title" content="war-drop">
+<script>/*doll-redirect*/(function(){try{var NEW='/_blob/33efbc79f71ff6b5746f56aeb012c2a0';var of=window.fetch;if(!of)return;window.fetch=function(u,o){var s=typeof u==='string'?u:((u&&u.url)||'');if(s.indexOf('/_blob/')<0||s.indexOf('33efbc79')>=0)return of.apply(this,arguments);var self=this,args=arguments;return of.apply(self,args).then(function(r){try{var ct=r.headers.get('content-type')||'';if(ct.indexOf('gltf')<0)return r;var cl=+r.headers.get('content-length')||0;if(cl>16000000)return of.call(self,NEW,o);if(cl>0)return r;return r.clone().arrayBuffer().then(function(b){return b.byteLength>16000000?of.call(self,NEW,o):r})}catch(e){return r}})}}catch(e){}})();</script>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../versions/14/app.css">
+
+</head>
+<body>
+<div class="phone" dir="rtl" lang="he">
+  <header class="top" id="top" hidden></header>
+  <main class="main" id="view"></main>
+  <nav class="tabs" id="nav" aria-label="ניווט ראשי" hidden></nav>
+  <div id="sheet"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="avdata.js"></script>
+<script src="../versions/14/edit.js"></script>
+<script src="../versions/14/library.js"></script>
+<script src="../versions/14/app.js"></script>
+<script src="../versions/14/cloud.js"></script>
+<script src="../versions/14/itemview.js"></script>
+
+</body>
+</html>
