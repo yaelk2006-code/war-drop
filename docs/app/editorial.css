@@ -161,3 +161,7 @@ html body .onb h1.ob-c{margin-bottom:2px!important}
 html body .onb h1.ob-c+p.sub{margin-top:0!important;margin-bottom:18px!important}
 html body .phone .ob-skip{display:none!important}
 html body .onb h1.ob-c+p.sub{margin-top:-14px!important}
+
+/* card numbering sits at the right edge, before the name */
+html body .phone:not(:has(.onb)) .cgrid .gi2 .nm{justify-content:flex-start!important}
+html body .phone:not(:has(.onb)) .cgrid .gi2 .nm::after{order:-1!important}
