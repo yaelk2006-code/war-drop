@@ -241,3 +241,18 @@ html body .phone .hero .stagebox .bmrot{left:10px!important;bottom:30px!importan
 html body .phone .evc.evplace{background:#6b1b05!important;color:#f0f0f0!important;border-color:#6b1b05!important;display:inline-flex!important;align-items:center;gap:6px;margin-inline-start:10px}
 /* dock dividers: both straight */
 html body .phone .hero .dock .catbtn,html body .phone .hero .dock .infob{border-radius:0!important}
+
+/* "new item" sits above the "manual build" title */
+html body .phone:not(:has(.onb)) .row:has(>[data-a=buildOpen]){flex-wrap:wrap!important;row-gap:2px!important}
+html body .phone:not(:has(.onb)) .row>[data-a=addOpen]{order:-1!important;flex:0 0 100%!important;justify-content:flex-start!important;text-align:right!important}
+html body .phone:not(:has(.onb)) .row:has(>[data-a=buildOpen]){order:2!important}
+
+/* wardrobe header: "new item" then "manual build", both clearly buttons; the count comes after */
+html body .phone:not(:has(.onb)) .row:has(>.row>[data-a=buildOpen])>div:has(>p.muted){order:5!important;flex:0 0 100%!important}
+html body .phone:not(:has(.onb)) .row:has(>[data-a=buildOpen]){order:1!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:10px!important;margin-bottom:10px!important}
+html body .phone:not(:has(.onb)) .row:has(>[data-a=buildOpen])>[data-a=addOpen]{order:1!important;flex:0 0 auto!important;width:auto!important}
+html body .phone:not(:has(.onb)) .row:has(>[data-a=buildOpen])>[data-a=buildOpen]{order:2!important;flex:0 0 auto!important;width:auto!important}
+html body .phone:not(:has(.onb)) .row:has(>[data-a=buildOpen])>.btn{border:1px solid #6b1b05!important;background:none!important;color:#6b1b05!important;border-radius:10px!important;padding:10px 20px!important;min-height:44px!important;font-size:18px!important}
+html body .phone:not(:has(.onb)) .row:has(>[data-a=buildOpen]){flex-direction:column-reverse!important}
+/* item count: small and light, clearly not a button */
+html body .phone:not(:has(.onb)) .row:has(>.row>[data-a=buildOpen])>div:has(>p.muted) p.muted{font-size:12px!important;opacity:.5!important;margin:0 4px!important;letter-spacing:.04em}
