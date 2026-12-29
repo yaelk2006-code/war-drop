@@ -230,7 +230,6 @@ html body .phone :is(.btn,.chip,.colchip,label.search,.thumb,.ob-go,.catbtn,.emp
 html body .phone .sheet{border-bottom-left-radius:0!important;border-bottom-right-radius:0!important;border-top-left-radius:22px!important;border-top-right-radius:22px!important}
 html body .phone .gi2 img,html body .phone .thumb img{border-radius:10px!important}
 html body .phone label:has(input[type=file]),html body .phone .onb label,html body .phone .onb input:not([type=range]),html body .phone .onb select{border-radius:10px!important}
-html body .phone label.search{border-radius:0!important}
 
 /* small look previews move toward the centre; heart + rotate sit at the outer edge */
 html body .phone .hero .ghosts{padding-inline:46px!important;box-sizing:border-box!important}
@@ -267,3 +266,11 @@ html body .phone .evc.evplace{grid-column:1/-1!important;justify-self:center!imp
 
 /* pop-up messages: light, elegant, thin brown line */
 html body #toast,html body .toast{background:#f0f0f0!important;color:#6b1b05!important;border:1px solid rgba(107,27,5,.35)!important;border-radius:999px!important;box-shadow:0 6px 22px rgba(107,27,5,.12)!important;font-family:'Narkiss Text',serif!important;font-weight:400!important;font-size:15px!important;letter-spacing:.02em;padding:9px 22px!important;width:max-content!important;max-width:86%!important;inset-inline:0!important;margin-inline:auto!important}
+
+/* search bar: full rounded rectangle, not cut */
+html body .phone label.search{border:1px solid rgba(107,27,5,.4)!important;border-radius:14px!important;padding:12px 16px!important;background:transparent!important;box-shadow:none!important;overflow:visible!important}
+html body .phone label.search input{border:0!important;background:transparent!important;box-shadow:none!important}
+html body .phone:not(:has(.onb)) label.search{border:1px solid rgba(107,27,5,.4)!important;border-radius:14px!important;padding:0 16px!important;min-height:46px!important}
+html body .phone:not(:has(.onb)) label.search :is(input){border:0!important}
+/* new item: no frame, a bit smaller than manual build */
+html body .phone:not(:has(.onb)) .row:has(>[data-a=buildOpen])>.btn:not([data-a=buildOpen]){border:0!important;font-size:13px!important;padding:4px 14px!important;min-height:26px!important;opacity:.85}
