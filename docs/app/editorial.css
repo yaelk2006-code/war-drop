@@ -152,3 +152,6 @@ html body .phone .btn.primary.full{background:#6b1b05!important;color:#f0f0f0!im
 /* eye colours: even 3-column grid */
 html body .phone .chips.eyegrid{display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:10px!important}
 html body .phone .chips.eyegrid .chip{width:100%!important;justify-content:center!important;text-align:center!important;margin:0!important}
+
+/* full-body photo step: centred title and note */
+html body .onb h1.ob-c,html body .onb p.sub.ob-c{text-align:center!important;margin-inline:auto!important;width:100%!important}
