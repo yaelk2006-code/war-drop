@@ -224,3 +224,10 @@ html body .phone .ftabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;marg
 html body .phone .ftab{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 8px;border:1px solid rgba(107,27,5,.25);border-radius:14px;background:none;color:#6b1b05;font-family:'Narkiss Text',serif;font-size:19px;cursor:pointer}
 html body .phone .ftab small{font-size:12px;opacity:.7}
 html body .phone .ftab.on{background:#6b1b05;color:#f0f0f0;border-color:#6b1b05}
+
+/* every box gets the same soft corners as the name field (10px) */
+html body .phone :is(.btn,.chip,.colchip,label.search,.thumb,.ob-go,.catbtn,.empty,.frow,.cell,.card,.ob-frame,.ob-pick,.ob-opt,.ob-tile,.pill,.tag.btn,.sheet,.sheet-wrap .sheet input,.sheet input,.sheet select,.ob-sel select,.locrow input,.gi2 .thumb,.gi2 img,.ftab,.toast,.bchip,.opt,.opts button,.seg button,[id^=onb] button,.ob-up button,.ob-up label){border-radius:10px!important}
+html body .phone .sheet{border-bottom-left-radius:0!important;border-bottom-right-radius:0!important;border-top-left-radius:22px!important;border-top-right-radius:22px!important}
+html body .phone .gi2 img,html body .phone .thumb img{border-radius:10px!important}
+html body .phone label:has(input[type=file]),html body .phone .onb label,html body .phone .onb input:not([type=range]),html body .phone .onb select{border-radius:10px!important}
+html body .phone label.search{border-radius:0!important}
