@@ -3,6 +3,7 @@
 Add a line to V (newest first) and run from the repo root. Heavy files (avatar data, photos, fonts) are shared with docs/app."""
 import subprocess,re,os,html,shutil
 V=[ # number, commit, date, title
+ (17,'2505d3f','29.12.2026','משפטים טבעיים, כפתור סימן שאלה, גרעין בתמונות ושני פריטים חדשים'),
  (16,'e82a27b','29.12.2026','בלי המילה כהה, והבובה לפני הטקסט (בתצוגה מקדימה)'),
  (15,'a563ff8','29.12.2026','משפט הלוק בענק, עיצוב מגזיני, ותיקון הארון שהתרוקן'),
  (14,'d1d70d0','29.12.2026','מסך ראשי בלי הבובה, זמנית'),
@@ -27,7 +28,7 @@ for n,c,d,t in V:
     dst=f'{out}/{n}';shutil.rmtree(dst,ignore_errors=True);os.makedirs(dst)
     for f in ('app.js','edit.js','library.js','cloud.js','itemview.js','editorial.css'):
         s=show(c,'docs/app/'+f)
-        if s is not None: open(f'{dst}/{f}','w',encoding='utf8').write(s)
+        if s is not None: open(f'{dst}/{f}','w',encoding='utf8').write(s.replace('url(grain.png)','url(../../app/grain.png)'))
     open(f'{dst}/app.css','w',encoding='utf8').write(show(c,'docs/app/app.css').replace('url(fonts/','url(../../app/fonts/'))
     h=show(c,'docs/app/index.html')
     # each version keeps its own saved data, so opening an old one never touches the current app
