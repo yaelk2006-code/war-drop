@@ -3,6 +3,7 @@
 Add a line to V (newest first) and run from the repo root. Heavy files (avatar data, photos, fonts) are shared with docs/app."""
 import subprocess,re,os,html,shutil
 V=[ # number, commit, date, title
+ (71,'72d1a59','29.12.2026','לוקים שמורים: הוסרו נקודות הצבע מתחת לבובה'),
  (70,'db30499','29.12.2026','לוקים שמורים: הבובה השחורה עם צבעי הלוק, נמוכה יותר בכרטיס'),
  (69,'755af23','29.12.2026','כפתור "בואי נתחיל" בלי מסגרת, הטקסט צמוד לחץ משמאל'),
  (68,'ef041c5','29.12.2026','סמל השמורים (סימנייה) חזר, והוא גם הסמל של כפתור השמירה באווטאר'),
