@@ -61,7 +61,6 @@ html body .phone .sheet .btn.primary.full{border-top:1px solid var(--txt)!import
 /* avatar stands in front of the sentence, a little to the left so the words stay readable */
 html body .phone .hero .stagebox>:is(.photoav,.stage3d,#wdnew,#wd3d){z-index:1}
 html body .phone .hero .stagebox>.photoav{translate:-12% 0}
-html body .phone .hero .ghosts{display:none!important}
 html body .phone .hero .dock .infob[data-a=whyOpen]{font-family:'Canela HLAR',serif!important;font-size:24px!important;line-height:1!important}
 html body .phone .hero .sarr2{z-index:6}
 body:has(.lkov) .lookcap.big{visibility:hidden}
@@ -190,3 +189,9 @@ html body .phone:not(:has(.onb)) .row:has(>.row>[data-a=buildOpen]){flex-wrap:wr
 
 /* notifications: palette brown, no black */
 html body .phone .toast{background:#6b1b05!important;color:#f0f0f0!important;border-radius:14px!important}
+
+/* heart + rotate handle one under the other, bottom-left, above the small look previews */
+html body .phone .hero .stagebox .favb{bottom:176px!important;left:18px!important;right:auto!important}
+html body .phone .hero .stagebox .bmrot{right:auto!important;left:16px!important;bottom:140px!important;translate:none!important}
+/* small look previews at both sides, a bit lighter */
+html body .phone .hero .ghosts{display:flex!important}
