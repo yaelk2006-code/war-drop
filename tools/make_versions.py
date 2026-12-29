@@ -3,6 +3,7 @@
 Add a line to V (newest first) and run from the repo root. Heavy files (avatar data, photos, fonts) are shared with docs/app."""
 import subprocess,re,os,html,shutil
 V=[ # number, commit, date, title
+ (62,'b876768','29.12.2026','שורת הברכה ושורת התאריך צמודות'),
  (61,'3052806','29.12.2026','ברכה ותאריך משמאל; פינות מעוגלות לקטגוריה; בלי לשוניות ובלי תמונת מקום; לחיצה בחוץ סוגרת הסבר'),
  (60,'64fad41','29.12.2026','הברכה צמודה ללוגו מימין'),
  (59,'89d37e2','29.12.2026','שורת חיפוש כמלבן מעוגל; פריט חדש בלי מסגרת וקטן יותר'),
