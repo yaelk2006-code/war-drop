@@ -214,3 +214,7 @@ html body .phone .hero .stagebox .bmrot{left:66px!important;bottom:30px!importan
 /* small look previews: light card behind each so the headline doesn't run through them */
 html body .phone .hero .gh{background:#f0f0f0!important;mix-blend-mode:normal!important;opacity:.95!important;border-radius:12px!important;padding:6px 4px 4px!important;width:62px!important;box-shadow:0 0 0 1px rgba(107,27,5,.12)!important;filter:grayscale(1)!important}
 html body .phone .hero .gh img{width:100%!important;height:auto!important;opacity:.75}
+
+/* small look previews: no frame; an opaque light-grey silhouette so the letters behind are hidden by the doll's own shape */
+html body .phone .hero .gh{background:none!important;box-shadow:none!important;border:0!important;border-radius:0!important;padding:0!important;opacity:1!important;mix-blend-mode:normal!important;filter:none!important;width:64px!important}
+html body .phone .hero .gh img{width:100%!important;height:auto!important;opacity:1!important;filter:brightness(0) invert(.8)!important}
