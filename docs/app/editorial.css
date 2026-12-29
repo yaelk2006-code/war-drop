@@ -274,3 +274,7 @@ html body .phone:not(:has(.onb)) label.search{border:1px solid rgba(107,27,5,.4)
 html body .phone:not(:has(.onb)) label.search :is(input){border:0!important}
 /* new item: no frame, a bit smaller than manual build */
 html body .phone:not(:has(.onb)) .row:has(>[data-a=buildOpen])>.btn:not([data-a=buildOpen]){border:0!important;font-size:13px!important;padding:4px 14px!important;min-height:26px!important;opacity:.85}
+/* greeting sits right next to the logo, on the right */
+html body .phone #top{justify-content:flex-start!important;gap:14px!important}
+html body .phone #top:not([hidden]){justify-content:flex-start!important;gap:14px!important}
+html body .phone .hero .hudtags .hgreet{align-self:flex-start!important;margin-inline-start:60px!important}
