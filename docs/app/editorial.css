@@ -165,3 +165,9 @@ html body .onb h1.ob-c+p.sub{margin-top:-14px!important}
 /* card numbering sits at the right edge, before the name */
 html body .phone:not(:has(.onb)) .cgrid .gi2 .nm{justify-content:flex-start!important}
 html body .phone:not(:has(.onb)) .cgrid .gi2 .nm::after{order:-1!important}
+
+/* view switch: stacked, numbers only; the label shows only on the active view */
+html body .phone .cviews{flex-direction:column!important;align-items:flex-start!important;gap:0!important}
+html body .phone .cviews button{padding:6px 0 0!important;min-height:28px!important}
+html body .phone .cviews button span{display:none}
+html body .phone .cviews button[aria-pressed=true] span{display:inline}

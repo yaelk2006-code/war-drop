@@ -920,7 +920,7 @@ function thr(it){return it.img?'<img src="'+esc(it.img)+'" alt="" style="width:1
 function closetBodyHTML(){
   var items=filtered();
   if(!items.length)return '<div class="empty"><b>לא נמצאו פריטים</b>נסי מילה אחרת או הסירי את הסינון.</div>';
-  var scat=S.cview==='rack',fab='<div class="cviews" role="group" aria-label="תצוגה">'+[['list','01','תצוגה מסודרת'],['rack','02','תצוגה מפוזרת']].map(function(o){return '<button data-a="cflip" data-v="'+o[0]+'" aria-pressed="'+(scat===(o[0]==='rack'))+'"><i>'+o[1]+'</i>'+o[2]+'</button>'}).join('')+'</div>';
+  var scat=S.cview==='rack',fab='<div class="cviews" role="group" aria-label="תצוגה">'+[['list','01','תצוגה מסודרת'],['rack','02','תצוגה מפוזרת']].map(function(o){return '<button data-a="cflip" data-v="'+o[0]+'" aria-pressed="'+(scat===(o[0]==='rack'))+'"><i>'+o[1]+'</i><span>'+o[2]+'</span></button>'}).join('')+'</div>';
   if(scat){
     return fab+'<div class="cloud" role="group" aria-label="מאגר הפריטים. גוללים כדי להיכנס פנימה, גוררים הצידה כדי לסובב">'+items.map(function(it){
       return '<button class="cb" data-a="viewItem" data-v="'+it.id+'" aria-label="'+esc(it.name)+'">'+(it.img?'<img src="'+esc(it.img)+'" alt="" draggable="false">':'<div class="thumb">'+th(it)+'</div>')+'</button>';
