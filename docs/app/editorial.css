@@ -137,3 +137,8 @@ html body .phone .ob-top .ob-prog{flex:1 1 100%!important}
 /* onboarding: back stays on the right; the step counter and "skip all" sit on the left */
 html body .phone .ob-top .ob-prog>span{justify-self:end!important;text-align:left!important}
 html body .phone .onbskipall{align-self:flex-end!important}
+
+/* onboarding date fields: soft corners, chevron set well inside the box */
+html body .phone .ob-sel select{-webkit-appearance:none;appearance:none;border-radius:14px!important;padding:14px 34px!important;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none' stroke='%236b1b05' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E")!important;
+  background-repeat:no-repeat!important;background-position:left 16px center!important;background-size:12px 8px!important}
