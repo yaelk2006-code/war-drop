@@ -121,3 +121,7 @@ html body .phone .ob-go svg{width:24px!important;stroke-width:.8!important}
 /* onboarding: logo and its tagline share the same centre line */
 html body .onb .ob-wm{justify-content:center!important;text-align:center!important}
 html body .onb .ob-wm+.sub{text-align:center!important;margin-inline:auto!important;width:100%!important}
+
+/* onboarding step 1: the three lines are centred like the logo */
+html body .onb .ob-wm~div .ob-row{justify-content:center!important;text-align:center!important}
+html body .onb .ob-wm~div .ob-row>*{text-align:center!important}
