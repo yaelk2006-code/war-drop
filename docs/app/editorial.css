@@ -236,3 +236,6 @@ html body .phone label.search{border-radius:0!important}
 html body .phone .hero .ghosts{padding-inline:46px!important;box-sizing:border-box!important}
 html body .phone .hero .stagebox .favb{left:12px!important;bottom:62px!important}
 html body .phone .hero .stagebox .bmrot{left:10px!important;bottom:30px!important}
+
+/* "מקום" among the categories: set apart, filled */
+html body .phone .evc.evplace{background:#6b1b05!important;color:#f0f0f0!important;border-color:#6b1b05!important;display:inline-flex!important;align-items:center;gap:6px;margin-inline-start:10px}
