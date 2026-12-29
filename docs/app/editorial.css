@@ -199,3 +199,8 @@ html body .phone .hero .ghosts{display:flex!important}
 /* small look previews: above the headline text, see-through */
 html body .phone .hero .ghosts{z-index:9!important}
 html body .phone .hero .gh{opacity:.5!important;filter:grayscale(1) contrast(1.1)!important;mix-blend-mode:multiply}
+
+/* no rule under the greeting / logo */
+html body .phone .hero .hudtags .hrow{border-top:0!important}
+html body .phone .hero .hud{border-bottom:0!important}
+html body .phone .hero .hudtags,html body .phone .hero .hudtags .hgreet{border:0!important}
