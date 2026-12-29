@@ -79,22 +79,20 @@ function persist(){try{localStorage.setItem(KEY,JSON.stringify({profile:S.profil
 function ADD3D(){var A=[{id:'me_cardi3d',img:'closet/cardi3d.jpg',name:'קרדיגן ארגייל אפור (תלת־ממד)',kind:'sweater',color:'charcoal',tags:[],pat:true},{id:'me_skirt3d',img:'closet/skirt3d.jpg',name:'חצאית שחורה קפלים (תלת־ממד)',kind:'skirt',color:'black',tags:[],pat:false}];A.forEach(function(it){if(!S.closet.some(function(x){return x.id===it.id}))S.closet.push(it)})}
 /* WD_ONLY_LIB (library.js): the closet shows only library items and items she adds; the older ones stay stored for the avatar's looks */
 function shown(){return window.WD_ONLY_LIB?S.closet.filter(function(i){return !/^(me_|ph_|s\d+$)/.test(i.id)}):S.closet}
-/* library items: added once per browser (so a removed item stays removed); photos and names follow library.js */
+/* library items: always in the closet unless she removed them herself; photos follow library.js */
+function libGone(id){var g=[];try{g=JSON.parse(localStorage.getItem('wardrop.libgone')||'[]')}catch(e){}if(id&&g.indexOf(id)<0){g.push(id);try{localStorage.setItem('wardrop.libgone',JSON.stringify(g))}catch(e){}}return g}
 function ADDLIB(){
-  var L=window.WD_LIB||[],seen=[];try{seen=JSON.parse(localStorage.getItem('wardrop.lib')||'[]')}catch(e){}
+  var L=window.WD_LIB||[],gone=libGone();
   L.slice().reverse().forEach(function(it){
     var had=S.closet.filter(function(x){return x.id===it.id})[0];
-    if(had){had.img=it.img;had.views=it.views}else if(seen.indexOf(it.id)<0)S.closet.unshift(JSON.parse(JSON.stringify(it)));
-    if(seen.indexOf(it.id)<0)seen.push(it.id);
+    if(had){had.img=it.img;had.views=it.views}else if(gone.indexOf(it.id)<0)S.closet.unshift(JSON.parse(JSON.stringify(it)));
   });
-  try{localStorage.setItem('wardrop.lib',JSON.stringify(seen))}catch(e){}
-  persist();
 }
 function load(){load0();ADD3D();ADDLIB()}
 function load0(){
   var d=null;try{d=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
   S.closet=mkCloset();
-  if(d&&d.profile){S.profile=Object.assign(S.profile,d.profile);if(d.closet)S.closet=d.closet;if(d.saved)S.saved=d.saved;if(d.customEvents){S.customEvents=d.customEvents;S.customEvents.forEach(function(e){EV.push(e)})}if(d.event)S.event=d.event;if(d.weather)S.weather=d.weather;if(d.done)S.screen='app'}
+  if(d&&d.profile){S.profile=Object.assign(S.profile,d.profile);if(d.closet)S.closet=d.closet;if(d.saved)S.saved=d.saved;if(d.customEvents){S.customEvents=d.customEvents;S.customEvents.forEach(function(e){EV.push(e)})}if(d.event)S.event=d.event;if(d.weather)S.weather=d.weather;if(d.done)S.screen='app';S.mine=d.mine}
   if(!(d&&d.mine===3)){
     S.profile=Object.assign(S.profile,{skin:5,hair:5,style:'wavy',face:true,chest:86,waist:68,hip:94});
     S.closet=MINE.map(function(x){return Object.assign({},x)});
@@ -2173,7 +2171,7 @@ document.addEventListener('click',function(e){
     case 'placePick':{var pf=document.getElementById('placefile');if(pf)pf.click();break}
     case 'placeRm':S.place=null;try{localStorage.removeItem(PLACE_KEY)}catch(e){}placeApply();break;
     case 'filter':S.filter=v;render();break;
-    case 'delItem':S.sheet=false;S.closet=S.closet.filter(function(i){return i.id!==v});persist();regen(true);render(true);break;
+    case 'delItem':S.sheet=false;if(/^lib_/.test(v))libGone(v);S.closet=S.closet.filter(function(i){return i.id!==v});persist();regen(true);render(true);break;
     case 'delSaved':S.saved=S.saved.filter(function(x){return x.id!==v});persist();render(true);break;
     case 'loadSaved':{var sv=S.saved.filter(function(x){return x.id===v})[0];if(!sv)break;S.event=sv.event;S.weather=sv.weather;S.look=Object.assign({},sv.pieces);S.ov=Object.assign({},sv.ov||{});S.editingSaved=sv.id;S.why=whyText(ctxNow(),resolve(S.look));S.anim=true;S.tab='home';persist();render();break}
     case 'addOpen':S.draft={kind:'tee',color:'white',tags:KINDS.tee.tags.slice(),name:''};S.sheet='item';render(true);break;
