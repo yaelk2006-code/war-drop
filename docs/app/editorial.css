@@ -101,3 +101,7 @@ html body .phone .czoom:not(:focus-within){opacity:0;pointer-events:none}
 html body .phone .cloud{background:#f0f0f0;height:clamp(360px,calc(100dvh - 352px),760px)!important}
 html body .phone .cloud .cb{mix-blend-mode:multiply;will-change:auto} /* the photo's own background disappears instead of covering the garment behind it */
 html body .phone .cloud .cb img{filter:brightness(1.0667)}
+
+/* opening screen: the line sits right under the logo */
+html body .onb .ob-wm{margin-bottom:-12px!important}
+html body .onb .ob-wm+.sub{line-height:1.2!important}
