@@ -285,3 +285,4 @@ html body .phone .hero .hudtags .hgreet{height:auto!important;line-height:1.15!i
 html body .phone .hero .hudtags .hrow{margin:0!important;padding:0!important;line-height:1.15!important}
 html body .phone .hero .hudtags .hrow .tag{line-height:1.15!important}
 html body .phone .hero .hudtags{inset-inline-start:18px!important;inset-inline-end:auto!important;width:calc(100% - 48px)!important}
+html body .phone .cntline{font-size:12px!important;opacity:.55!important;margin:2px 0 -6px!important;text-align:start}

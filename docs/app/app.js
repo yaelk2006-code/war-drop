@@ -932,11 +932,12 @@ function closetHTML(){
   var F=[['all','הכל'],['top','חולצות'],['bottom','תחתונים'],['dress','שמלות'],['outer','שכבות עליונות'],['shoes','נעליים']];
   var fk=String(S.filter).indexOf('k:')===0&&KINDS[S.filter.slice(2)]?KINDS[S.filter.slice(2)].slot:S.filter; /* open category, also when a sub-type is picked */
   F=F.filter(function(f){return f[0]==='all'||f[0]===fk||shown().some(function(i){return KINDS[i.kind].slot===f[0]})}); /* only categories she has */
-  var h='<div class="row"><div><p class="muted"><span class="num">'+shown().length+'</span> פריטים</p></div><div class="row" style="gap:8px"><button class="btn" data-a="buildOpen">הרכבה ידנית</button><button class="btn primary" data-a="addOpen">'+svgI('plus')+'פריט חדש</button></div></div>';
+  var h='<div class="row"><div class="row" style="gap:8px"><button class="btn" data-a="buildOpen">הרכבה ידנית</button><button class="btn primary" data-a="addOpen">'+svgI('plus')+'פריט חדש</button></div></div>';
   if(S.closet.some(function(i){return i.sample}))h+='<p class="note">הפריטים כאן הם דוגמאות להתחלה. לחצי על פריט כדי להלביש, לערוך או להסיר אותו.</p>';
   h+='<label class="search" for="q">'+svgI('find')+'<input id="q" type="text" value="'+esc(S.q)+'" placeholder="חיפוש לפי שם או סוג…" autocomplete="off"></label>';
   h+='<div class="chips" role="group" aria-label="תגיות">'+EV.filter(function(e){return !e.base}).map(function(e){return '<button class="chip" data-a="tagf" data-v="'+e.id+'" aria-pressed="'+(S.tag===e.id)+'"># '+esc(e.l)+'</button>'}).join('')+'</div>';
   h+='<div class="chips">'+F.map(function(f){return '<button class="chip" data-a="filter" data-v="'+f[0]+'" aria-pressed="'+(fk===f[0])+'">'+f[1]+'</button>'}).join('')+'</div>';
+  h+='<p class="muted cntline"><span class="num">'+shown().length+'</span> פריטים</p>';
   h+=colorChipsHTML();
   h+='<div id="cbody" class="page" style="gap:18px">'+closetBodyHTML()+'</div>';
   return h;
@@ -2267,7 +2268,11 @@ function lookCapHTML(){
   var std={work:'ליום עבודה',social:'ליציאה עם חברות ביום',date:'לדייט ביום',formal:'לאירוע ביום',casual:'לקפה ושוטטות ביום',sport:'לאימון ביום'};
   var occ=c.event===S.event?std[c.event]:null;if(!occ)occ='ל'+c.label+' ביום';
   var city=S.loc?S.loc.name.split(',')[0].trim():'',where=city?' ב'+(/^[א-ת]/.test(city)?'':'-')+city:'';
-  var full='לוק '+air+' ו'+style+' '+occ+' '+day+where,W=full.split(/\s+/).map(esc);
+  var main=pcs.dress||pcs.top||pcs.outer||pcs[ks[0]],hue='';
+  ks.forEach(function(k){var o=COLORS[pcs[k].color];if(o&&!o.n&&!hue)hue=o.l});
+  if(!hue&&main&&COLORS[main.color])hue=COLORS[main.color].l;
+  if(pcs.dress&&!{sport:1,formal:1}[c.event])style='נשי';
+  var full='לוק '+air+' ו'+style+(hue?' בגוון '+hue:'')+' '+occ+' '+day+where,W=full.split(/\s+/).map(esc);
   var wide=Math.max.apply(null,W.map(function(w){return w.length}));
   return '<p class="lookcap big" style="--n:'+W.length+';--m:'+wide+'" aria-label="'+esc(full)+'">'+W.map(function(w){return '<span>'+w+'</span>'}).join(' ')+'</p>';
 }
