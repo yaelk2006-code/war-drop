@@ -148,3 +148,7 @@ html body .phone .ob-skip{text-decoration:none!important;border-bottom:0!importa
 
 /* no black: filled primary buttons use the palette brown */
 html body .phone .btn.primary.full{background:#6b1b05!important;color:#f0f0f0!important;border-color:#6b1b05!important}
+
+/* eye colours: even 3-column grid */
+html body .phone .chips.eyegrid{display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:10px!important}
+html body .phone .chips.eyegrid .chip{width:100%!important;justify-content:center!important;text-align:center!important;margin:0!important}

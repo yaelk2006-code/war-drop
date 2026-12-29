@@ -1737,9 +1737,9 @@ function colorFit(it){
   return best;
 }
 function eyesInnerHTML(p){
-  var sel=eyesArr(p),em=p.emph,h='<div class="chips">'+Object.keys(EYES).map(function(k){return '<button class="chip" data-a="eyes" data-v="'+k+'" aria-pressed="'+(sel.indexOf(k)>-1)+'">'+EYES[k]+'</button>'}).join('')+'</div>';
+  var sel=eyesArr(p),em=p.emph,h='<div class="chips eyegrid">'+Object.keys(EYES).map(function(k){return '<button class="chip" data-a="eyes" data-v="'+k+'" aria-pressed="'+(sel.indexOf(k)>-1)+'">'+EYES[k]+'</button>'}).join('')+'</div>';
   if(sel.length>1)h+='<p class="why" style="margin:8px 0 4px">העיניים שלך מורכבות. מה להבליט?</p><div class="chips">'+sel.map(function(k){return '<button class="chip" data-a="emph" data-v="'+k+'" aria-pressed="'+(em===k)+'">'+EYES[k]+'</button>'}).join('')+'<button class="chip" data-a="emph" data-v="" aria-pressed="'+(!em||sel.indexOf(em)<0)+'">את כולם</button></div>';
-  h+='<div class="group" style="margin-top:14px"><label class="btn primary full" style="cursor:pointer">העלי תמונה<input id="eyePhoto" type="file" accept="image/*" hidden></label><button class="btn full" data-a="eyeDetect">זהי מהתמונה שלי</button></div>';
+  h+='<div class="group" style="margin-top:14px"><label class="btn primary full" style="cursor:pointer">העלי תמונה<input id="eyePhoto" type="file" accept="image/*" hidden></label></div>';
   return h;
 }
 function eyesRefresh(){if(S.screen==='app'){regen(true);render(true)}else{var g=$('#eyegrp');if(g)g.innerHTML=eyesInnerHTML(S.profile)}}
