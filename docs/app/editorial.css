@@ -115,8 +115,8 @@ html body .phone .ob-top .ob-prog{order:1;text-align:start}
 html body .phone .ob-row{border:0!important}
 
 /* onboarding continue button: shorter arrow, smaller and lighter text */
-html body .phone .ob-go{font-family:'Canela HLAR','Narkiss Text',serif!important;font-size:17px!important;font-weight:300!important}
-html body .phone .ob-go svg{width:38px!important;stroke-width:.8!important}
+html body .phone .ob-go{font-family:'Narkiss Text',serif!important;font-size:17px!important;font-weight:400!important}
+html body .phone .ob-go svg{width:24px!important;stroke-width:.8!important}
 
 /* onboarding: logo and its tagline share the same centre line */
 html body .onb .ob-wm{justify-content:center!important;text-align:center!important}
