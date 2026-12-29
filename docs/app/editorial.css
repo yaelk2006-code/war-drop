@@ -145,3 +145,6 @@ html body .phone .ob-sel select{-webkit-appearance:none;appearance:none;border-r
 
 /* onboarding "skip for now": no underline */
 html body .phone .ob-skip{text-decoration:none!important;border-bottom:0!important;box-shadow:none!important}
+
+/* no black: filled primary buttons use the palette brown */
+html body .phone .btn.primary.full{background:#6b1b05!important;color:#f0f0f0!important;border-color:#6b1b05!important}
