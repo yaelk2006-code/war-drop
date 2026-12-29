@@ -264,3 +264,7 @@ body:has(.sheet-wrap):not(.edon) #edbtn{display:none}
 .ob-row b{margin-bottom:0!important;line-height:1.15}
 .ob-row span{display:block;line-height:1.25!important}
 .phone .gi2 .nm{font-family:var(--font-body)!important;font-style:normal!important;letter-spacing:0!important;word-spacing:0!important;font-size:13px!important;line-height:1.25}
+
+/* no-doll: the avatar is off for now (WD_DOLL in library.js) */
+.no-doll .stagebox>:is(#wdnew,#wd3d,#wd3dmsg,.photoav,.av3d,.ghosts,.sarr2,.favb,canvas,svg){display:none!important}
+.no-doll .lkov svg{display:none!important}

@@ -1,3 +1,5 @@
+window.WD_DOLL=false; /* true = show the avatar on the home screen again */
+document.documentElement.classList.toggle('no-doll',!window.WD_DOLL);
 /* war-drop closet library. To add an item: put its photos in closet/ and add one line here.
    img = front photo shown in the closet; views = [label, photo] pairs shown inside the item. */
 window.WD_ONLY_LIB=true; /* false = show the older closet photos again */
