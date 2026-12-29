@@ -187,3 +187,6 @@ html body .phone .hero .stagebox .bmrot{position:absolute;z-index:6;right:18px;l
 html body .phone:not(:has(.onb)) [data-a=buildOpen].btn{font-size:20px!important;font-weight:500!important;min-height:44px!important}
 html body .phone:not(:has(.onb)) .row:has(>[data-a=buildOpen]){flex:0 0 100%!important;order:-5!important;justify-content:flex-start!important;margin-bottom:4px!important}
 html body .phone:not(:has(.onb)) .row:has(>.row>[data-a=buildOpen]){flex-wrap:wrap!important}
+
+/* notifications: palette brown, no black */
+html body .phone .toast{background:#6b1b05!important;color:#f0f0f0!important;border-radius:14px!important}

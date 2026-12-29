@@ -2304,7 +2304,7 @@ function locSearch(){
   S.lq=q;S.lbusy=true;S.lres=null;render(true);
   fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=5&accept-language=he&q='+encodeURIComponent(q))
    .then(function(r){return r.json()}).then(function(j){S.lres=j||[];S.lbusy=false;render(true)})
-   .catch(function(){S.lres=[];S.lbusy=false;render(true);toast('אין חיבור לחיפוש מקומות')});
+   .catch(function(){S.lres=[];S.lbusy=false;render(true);toast('חיפוש מקומות לא זמין כאן. הוא עובד באתר עצמו.')});
 }
 function locPick(i){
   var r=S.lres&&S.lres[i];if(!r)return;
