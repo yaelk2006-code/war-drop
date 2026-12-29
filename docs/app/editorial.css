@@ -133,3 +133,7 @@ html body .phone .ob-back{border:0!important;background:none!important;padding:7
 html body .phone .ob-top{flex-wrap:wrap!important;gap:6px 14px!important}
 html body .phone .ob-top .ob-back{order:-1!important;flex:0 0 100%!important;justify-content:flex-start!important}
 html body .phone .ob-top .ob-prog{flex:1 1 100%!important}
+
+/* onboarding: back stays on the right; the step counter and "skip all" sit on the left */
+html body .phone .ob-top .ob-prog>span{justify-self:end!important;text-align:left!important}
+html body .phone .onbskipall{align-self:flex-end!important}
