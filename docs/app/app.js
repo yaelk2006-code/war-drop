@@ -76,7 +76,20 @@ var S={screen:'create',tab:'home',editing:false,profile:{name:'',h:168,chest:90,
 function mkCloset(){return SAMPLE.map(function(r,i){return {id:'s'+i,name:r[0],kind:r[1],color:r[2],tags:(r[3]||KINDS[r[1]].tags).slice(),pat:!!r[4],sample:true}})}
 function persist(){try{localStorage.setItem(KEY,JSON.stringify({profile:S.profile,closet:S.closet,saved:S.saved,customEvents:S.customEvents,event:S.event,weather:S.weather,done:S.screen==='app',mine:S.mine}))}catch(e){}}
 function ADD3D(){var A=[{id:'me_cardi3d',img:'closet/cardi3d.jpg',name:'קרדיגן ארגייל אפור (תלת־ממד)',kind:'sweater',color:'charcoal',tags:[],pat:true},{id:'me_skirt3d',img:'closet/skirt3d.jpg',name:'חצאית שחורה קפלים (תלת־ממד)',kind:'skirt',color:'black',tags:[],pat:false}];A.forEach(function(it){if(!S.closet.some(function(x){return x.id===it.id}))S.closet.push(it)})}
-function load(){load0();ADD3D()}
+/* WD_ONLY_LIB (library.js): the closet shows only library items and items she adds; the older ones stay stored for the avatar's looks */
+function shown(){return window.WD_ONLY_LIB?S.closet.filter(function(i){return !/^(me_|ph_|s\d+$)/.test(i.id)}):S.closet}
+/* library items: added once per browser (so a removed item stays removed); photos and names follow library.js */
+function ADDLIB(){
+  var L=window.WD_LIB||[],seen=[];try{seen=JSON.parse(localStorage.getItem('wardrop.lib')||'[]')}catch(e){}
+  L.slice().reverse().forEach(function(it){
+    var had=S.closet.filter(function(x){return x.id===it.id})[0];
+    if(had){had.img=it.img;had.views=it.views}else if(seen.indexOf(it.id)<0)S.closet.unshift(JSON.parse(JSON.stringify(it)));
+    if(seen.indexOf(it.id)<0)seen.push(it.id);
+  });
+  try{localStorage.setItem('wardrop.lib',JSON.stringify(seen))}catch(e){}
+  persist();
+}
+function load(){load0();ADD3D();ADDLIB()}
 function load0(){
   var d=null;try{d=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
   S.closet=mkCloset();
@@ -866,10 +879,15 @@ function tuneSheetHTML(){
     +'<div class="group"><h2 class="h">איך בחוץ?</h2>'+chipsX(WX,S.weather,'weather')+'<div class="slider"><label for="tmp">טמפרטורה ידנית</label><output class="num" id="o-tmp">'+c.temp+'°</output><input id="tmp" type="range" min="-5" max="42" value="'+c.temp+'"></div>'+(S.temp!=null?'<button class="btn small" data-a="tempAuto" style="align-self:flex-start">חזרה לטמפרטורה של מזג האוויר</button>':'')+'</div>'
     +editorHTML()+'</div></div>';
 }
+function viewerHTML(it){
+  var V=it.views||[['חזית',it.img]];
+  return '<div class="iv"><div class="ivt">'+V.map(function(v){return '<div class="ivs'+(v[0]==='תקריב'?' full':'')+'" tabindex="0" role="button" aria-label="'+esc(v[0])+'. לחיצה להגדלה"><img src="'+esc(v[1])+'" alt="'+esc(it.name+', '+v[0])+'" draggable="false"></div>'}).join('')+'</div>'
+    +(V.length>1?'<div class="ivb" role="group" aria-label="זווית">'+V.map(function(v,i){return '<button data-iv="'+i+'" aria-pressed="'+(!i)+'">'+esc(v[0])+'</button>'}).join('')+'</div>':'')+'</div>';
+}
 function viewSheetHTML(){
   var it=S.closet.filter(function(i){return i.id===S.viewId})[0];if(!it)return '';
   return '<div class="sheet-wrap" data-a="sheetBg"><div class="sheet" role="dialog" aria-label="פריט"><div class="row"><h2 class="t" style="margin:0;font-size:20px;overflow-wrap:anywhere">'+esc(it.name)+'</h2><button class="x" data-a="addClose" aria-label="סגירה">'+svgI('x')+'</button></div>'
-    +'<div class="thumb" style="width:170px;height:170px;align-self:center;background:transparent">'+thr(it)+'</div>'
+    +(it.img?viewerHTML(it):'<div class="thumb" style="width:170px;height:170px;align-self:center;background:transparent">'+thr(it)+'</div>')
     +'<p class="muted" style="text-align:center">'+KINDS[it.kind].l+' · '+COLORS[it.color].l+'</p>'
     +'<div class="chips" style="justify-content:center">'+it.tags.map(function(t){var e=EV.filter(function(x){return x.id===t})[0];return '<span class="badge"># '+esc(e?e.l:t)+'</span>'}).join('')+'</div>'
     +'<button class="btn primary full" data-a="wear" data-v="'+it.id+'">הלבישי על האווטאר</button>'
@@ -878,7 +896,7 @@ function viewSheetHTML(){
 var GROUPS={top:'חולצות',bottom:'תחתונים',dress:'שמלות',outer:'שכבות עליונות',shoes:'נעליים'};
 function filtered(){
   var q=S.q.trim();
-  return S.closet.filter(function(i){return (S.filter==='all'||KINDS[i.kind].slot===S.filter)&&(!S.tag||i.tags.indexOf(S.tag)>-1)&&(!S.col||i.color===S.col)&&(!q||matchQ(i,q))});
+  return shown().filter(function(i){return (S.filter==='all'||KINDS[i.kind].slot===S.filter)&&(!S.tag||i.tags.indexOf(S.tag)>-1)&&(!S.col||i.color===S.col)&&(!q||matchQ(i,q))});
 }
 var HANGER='<svg class="hg" viewBox="0 0 40 22" aria-hidden="true"><path d="M20 2.500c0-1.800 2.200-2.300 3-.9s-.4 2.700-3 4V8L3 19.500h34L20 8"/></svg>';
 function rackHTML(items){
@@ -899,7 +917,7 @@ function rackHTML(items){
   });
   return '<div class="canvas" style="width:'+(40+PER*CW+40)+'px;height:'+(y+30)+'px;min-height:1100px">'+out+'</div>';
 }
-function thr(it){return it.img?'<img src="'+esc(it.img)+'" alt="" style="width:100%;height:100%;object-fit:cover;display:block">':th(it)}
+function thr(it){return it.img?'<img src="'+esc(it.img)+'" alt="" style="width:100%;height:100%;object-fit:'+(it.views?'contain;background:#f0f0f0':'cover')+';display:block">':th(it)}
 function closetBodyHTML(){
   var items=filtered();
   if(!items.length)return '<div class="empty"><b>לא נמצאו פריטים</b>נסי מילה אחרת או הסירי את הסינון.</div>';
@@ -913,7 +931,7 @@ function closetBodyHTML(){
 }
 function closetHTML(){
   var F=[['all','הכל'],['top','חולצות'],['bottom','תחתונים'],['dress','שמלות'],['outer','שכבות עליונות'],['shoes','נעליים']];
-  var h='<div class="row"><div><p class="muted"><span class="num">'+S.closet.length+'</span> פריטים</p></div><div class="row" style="gap:8px"><button class="btn" data-a="buildOpen">הרכבה ידנית</button><button class="btn primary" data-a="addOpen">'+svgI('plus')+'פריט חדש</button></div></div>';
+  var h='<div class="row"><div><p class="muted"><span class="num">'+shown().length+'</span> פריטים</p></div><div class="row" style="gap:8px"><button class="btn" data-a="buildOpen">הרכבה ידנית</button><button class="btn primary" data-a="addOpen">'+svgI('plus')+'פריט חדש</button></div></div>';
   if(S.closet.some(function(i){return i.sample}))h+='<p class="note">הפריטים כאן הם דוגמאות להתחלה. לחצי על פריט כדי להלביש, לערוך או להסיר אותו.</p>';
   h+='<label class="search" for="q">'+svgI('find')+'<input id="q" type="text" value="'+esc(S.q)+'" placeholder="חיפוש לפי שם או סוג…" autocomplete="off"></label>';
   h+='<div class="chips" role="group" aria-label="תגיות">'+EV.filter(function(e){return !e.base}).map(function(e){return '<button class="chip" data-a="tagf" data-v="'+e.id+'" aria-pressed="'+(S.tag===e.id)+'"># '+esc(e.l)+'</button>'}).join('')+'</div>';
@@ -1073,7 +1091,7 @@ mo.observe(document.body,{childList:true,subtree:true});
 function fChips(){var ff=S.ff||'all',sl=[['all','הכול']].concat(Object.keys(SLOTS).map(function(k){return [k,SLOTS[k]]}));return sl.map(function(s){return '<button class="chip" data-a="ffilter" data-v="'+s[0]+'" aria-pressed="'+(ff===s[0])+'">'+s[1]+'</button>'}).join('')}
 function findList(){
   var q=(S.fq||'').trim(),ff=S.ff||'all';
-  var its=S.closet.filter(function(i){var k=KINDS[i.kind];return (ff==='all'||k.slot===ff)&&(!q||matchQ(i,q))});
+  var its=shown().filter(function(i){var k=KINDS[i.kind];return (ff==='all'||k.slot===ff)&&(!q||matchQ(i,q))});
   if(!its.length)return '<div class="empty"><b>לא נמצא פריט</b>נסי מילה אחרת, או הוסיפי אותו לארון.</div>';
   var lastK='';if(q)its=its.slice().sort(function(a,b){return KINDS[a.kind].l<KINDS[b.kind].l?-1:1});return its.map(function(it){var hd='';if(q&&it.kind!==lastK){lastK=it.kind;hd='<h2 class="h" style="margin:14px 0 0">'+KINDS[it.kind].l+'</h2>'}return hd+'<div class="frow"><div class="thumb">'+thr(it)+'</div><div class="fi"><div class="fn">'+esc(it.name)+'</div><div class="muted">'+KINDS[it.kind].l+' · '+(COLORS[it.color]?COLORS[it.color].l:'')+'</div></div><button class="btn small primary" data-a="wear" data-v="'+it.id+'">הלבישי</button></div>'}).join('');
 }
@@ -1242,7 +1260,7 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
 function buildSheetHTML(){
   var b=S.build||{};
   var rows=['top','bottom','dress','outer','shoes'].map(function(sl){
-    var its=S.closet.filter(function(i){return KINDS[i.kind].slot===sl});if(!its.length)return '';
+    var its=shown().filter(function(i){return KINDS[i.kind].slot===sl});if(!its.length)return '';
     return '<div class="group"><h2 class="h">'+SLOTS[sl]+'</h2><div class="brow">'+its.map(function(it){return '<button class="bi" data-a="buildPick" data-v="'+sl+'|'+it.id+'" aria-pressed="'+(b[sl]===it.id)+'" aria-label="'+esc(it.name)+'"><div class="thumb">'+thr(it)+'</div><span>'+esc(it.name)+'</span></button>'}).join('')+'</div></div>';
   }).join('');
   return '<div class="sheet-wrap" data-a="sheetBg"><div class="sheet" role="dialog" aria-label="הרכבה ידנית"><div class="row"><h2 class="t" style="margin:0;font-size:22px">הרכבה ידנית</h2><button class="x" data-a="addClose" aria-label="סגירה">'+svgI('x')+'</button></div>'+rows+'<button class="btn primary full" data-a="buildWear">אלבשי על האוואטר</button></div></div>';
@@ -2222,7 +2240,7 @@ document.addEventListener('change',function(e){
 var PLACE_KEY='wardrop.place';
 function colorChipsHTML(){
   var seen={},list=[];
-  S.closet.forEach(function(i){if(i.color&&COLORS[i.color]&&!COLORS[i.color].hide&&!seen[i.color]){seen[i.color]=1;list.push(i.color)}});
+  shown().forEach(function(i){if(i.color&&COLORS[i.color]&&!COLORS[i.color].hide&&!seen[i.color]){seen[i.color]=1;list.push(i.color)}});
   if(list.length<2)return '';
   return '<div class="colrow" role="group" aria-label="צבע">'+list.map(function(c){
     var o=COLORS[c];return '<button class="chip colchip" data-a="colf" data-v="'+c+'" aria-pressed="'+(S.col===c)+'" aria-label="'+esc(o.l)+'"><i class="cdot" style="background:'+o.h+'"></i>'+esc(o.l)+'</button>';

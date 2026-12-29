@@ -222,3 +222,19 @@ h1,h2,h3,.t,.wordmark,.onb h1,.hero .hud .wordmark,.hero .hud .wordmark *{font-f
 .cloud .cb:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .czoom{position:absolute;right:16px;top:8px;z-index:5000;display:flex;flex-direction:column;gap:6px}
 .czoom button{width:40px;height:40px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:20px;line-height:1;padding:0;cursor:pointer}
+
+/* item viewer (itemview.js) */
+.iv{display:flex;flex-direction:column;gap:10px;margin-inline:-18px}
+.ivt{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;background:#f0f0f0}
+.ivt::-webkit-scrollbar{display:none}
+.ivs{flex:0 0 100%;height:min(54vh,560px);scroll-snap-align:center;scroll-snap-stop:always;overflow:hidden;cursor:zoom-in;direction:ltr}
+.ivs img{width:100%;height:100%;object-fit:contain;display:block;transform-origin:0 0;transition:transform .28s cubic-bezier(.2,.8,.2,1);user-select:none;-webkit-user-drag:none}
+.ivs.full img{object-fit:cover}
+.cflip{z-index:5}
+body:has(.sheet-wrap):not(.edon) #edbtn{display:none}
+.ivs.z{cursor:grab;touch-action:none}.ivs.z:active img{transition:none}
+.ivs:focus-visible{outline:2px solid var(--ink);outline-offset:-3px}
+.ivb{display:flex;justify-content:center;gap:22px}
+.ivb button{min-height:40px;padding:0 4px;border:0;border-bottom:1px solid transparent;background:none;color:var(--ink-2);font:inherit;font-size:14px;cursor:pointer}
+.ivb button[aria-pressed="true"]{color:var(--ink);border-bottom-color:var(--ink)}
+@media (prefers-reduced-motion:reduce){.ivs img{transition:none}}
