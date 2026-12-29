@@ -7,7 +7,7 @@
 /* Layout: the 3D avatar fills the screen with a bottom dock leading into the wardrobe. Wardrobe has two views: a vertical scrolling index and a free-pan rack. Paper white, black ink, one red accent, taken from the reference collages. */
 :root{
   --bg:#f0f0f0;
-  --txt:#601e04; /* text and line icons */
+  --txt:#6b1b05; /* text and line icons */
   --outer:#E4E4E0;
   --surface:#f0f0f0;
   --ink:#111111;
