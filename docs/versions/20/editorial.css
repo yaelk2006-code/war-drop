@@ -1,0 +1,107 @@
+/* war-drop editorial layer: slim ruled header, Canela headings, small strong sans held to both edges, large pictures, no filled buttons */
+html body .phone:not(:has(.onb)){--rule:1px solid rgba(107,27,5,.28)}
+html body .phone:not(:has(.onb)){--font-mono:'WD Hadash','Narkiss Text',sans-serif}
+html body .phone:not(:has(.onb)) :is(#_,*){letter-spacing:0!important}
+
+/* header: logo on the right, greeting on the left, a hairline under both */
+html body .phone #top:not([hidden]){display:flex!important;flex-direction:row!important;align-items:flex-end!important;justify-content:space-between!important;padding:20px 0 5px!important;margin:0 18px;border-bottom:var(--rule)}
+html body .phone #top .pill{min-height:0!important;padding:0!important;gap:4px!important;font-size:12px!important;line-height:1.2}
+html body .phone #top .pill *{font-size:12px!important;font-weight:500!important;color:var(--txt)!important}
+html body .phone .hero .hud{top:0!important}
+html body .phone .wordmark,html body .phone .hero .hud .wordmark{height:30px!important}
+html body .phone .hero .hudtags{left:18px!important;right:18px!important;inset-inline:18px!important;width:auto!important;top:0!important;translate:0 -52px!important;align-items:stretch!important;gap:0!important;row-gap:0!important}
+html body .phone .hero .hudtags .hgreet{align-self:flex-end!important;font-size:12px!important;line-height:14px!important;height:14px;padding:0!important;min-height:0!important;font-weight:500!important;color:var(--txt)!important}
+html body .phone .hero .hudtags .hgreet *{font-weight:500!important;color:var(--txt)!important;font-size:12px!important}
+html body .phone .hero .hudtags .hrow{display:flex!important;justify-content:space-between!important;border-top:var(--rule);margin-top:10px!important;padding:8px 0 0!important;overflow:visible!important;width:100%!important}
+html body .phone .hero .hudtags .hrow .tag{font-size:12px!important;font-weight:500!important;line-height:1.2!important;padding:0!important;color:var(--txt)!important}
+html body .phone .hero .lookcap.big{top:20px}
+
+/* tabs and dock */
+html body .phone .tabs{border-top:var(--rule)!important}
+html body .phone .hero .dock :is(.infob,.catbtn){font-size:14px!important;font-weight:500!important}
+
+/* split line: one thing on each edge */
+.split{display:flex;justify-content:space-between;align-items:baseline;gap:16px;font-size:13px;font-weight:500;line-height:1.25;color:var(--txt)}
+.split .ivn{font-variant-numeric:tabular-nums}
+
+/* closet */
+html body .phone:not(:has(.onb)) .main:not(.flush){padding:14px 18px 28px!important}
+html body .phone:not(:has(.onb)) .main:not(.flush)>.page{gap:14px!important}
+html body .phone:not(:has(.onb)) .muted{font-size:13px!important;font-weight:500!important;color:var(--txt)!important}
+html body .phone:not(:has(.onb)) :is(.btn,.btn.primary){border:0!important;background:none!important;color:var(--txt)!important;padding:0!important;min-height:36px!important;font-size:13px!important;font-weight:500!important;border-radius:0!important;gap:5px!important}
+html body .phone:not(:has(.onb)) .btn svg{stroke:currentColor!important;width:14px;height:14px}
+html body .phone:not(:has(.onb)) :is(.btn,.cflip,.infob,.catbtn){transition:color .22s ease,opacity .22s ease}
+@media(hover:hover){html body .phone:not(:has(.onb)) :is(.btn,.cflip,.infob,.catbtn):hover{text-decoration:none!important;color:#c08d7c!important}}
+html body .phone:not(:has(.onb)) .row .row{gap:20px!important}
+html body .phone:not(:has(.onb)) .search{border-bottom:var(--rule)!important;padding:0!important;min-height:40px}
+html body .phone:not(:has(.onb)) .search :is(input){border:0!important;font-size:14px!important}
+html body .phone:not(:has(.onb)) .colrow{gap:18px;padding:0}
+html body .phone:not(:has(.onb)) .colrow .chip{padding:0!important;font-size:13px!important;font-weight:400!important}
+html body .phone:not(:has(.onb)) .cgrid{grid-template-columns:1fr 1fr!important;gap:26px 14px!important}
+html body .phone:not(:has(.onb)) .cgrid .gi2{gap:8px!important}
+html body .phone:not(:has(.onb)) .cgrid .gi2::before{content:none!important}
+html body .phone:not(:has(.onb)) .cgrid .gi2 .thumb{aspect-ratio:4/5!important}
+html body .phone:not(:has(.onb)) .cgrid .gi2 .nm{display:flex;justify-content:space-between;gap:10px;font-size:13px!important;font-weight:500!important;color:var(--txt)!important;line-height:1.2!important}
+html body .phone:not(:has(.onb)) .cgrid .gi2 .nm::after{content:counter(ci,decimal-leading-zero);flex:none;font-variant-numeric:tabular-nums}
+html body .phone:not(:has(.onb)) .cflip{background:#f0f0f0!important;color:var(--txt)!important;border:0!important;border-block:var(--rule)!important;align-self:stretch!important;min-height:42px!important;font-size:13px!important;font-weight:500!important;box-shadow:none!important;bottom:0}
+html body .phone .czoom button{border:0;background:none;color:var(--txt)}
+
+/* item */
+html body .phone .sheet{height:100%;max-height:100%!important;max-width:none;border:0!important;padding:14px 18px 22px!important;gap:12px!important}
+html body .phone .sheet:has(.iv) h2.t{font-family:'Canela HLAR','Narkiss Text',serif!important;font-size:34px!important;font-weight:500!important;line-height:.95!important;max-width:9.5em;text-wrap:balance}
+html body .phone .sheet:has(.iv)>.row{align-items:flex-start!important}
+html body .phone .sheet:not(:has(.iv)){height:auto;max-height:92%!important;border-top:1px solid var(--txt)!important}
+html body .phone .sheet .iv{margin-inline:-18px;flex:1;min-height:300px}
+html body .phone .sheet .ivt{flex:1;min-height:0}
+html body .phone .sheet .ivs{height:100%}
+html body .phone .sheet .ob-go{margin-top:4px;padding:14px 0 6px}
+html body .phone .sheet .chips:empty{display:none}
+html body .phone .sheet .btn.primary.full{border-top:1px solid var(--txt)!important;font-size:20px!important;font-weight:400!important;min-height:56px!important;justify-content:flex-start!important}
+
+/* avatar stands in front of the sentence, a little to the left so the words stay readable */
+html body .phone .hero .stagebox>:is(.photoav,.stage3d,#wdnew,#wd3d){z-index:1}
+html body .phone .hero .stagebox>.photoav{translate:-12% 0}
+html body .phone .hero .ghosts{display:none!important}
+html body .phone .hero .dock .infob[data-a=whyOpen]{font-family:'Canela HLAR',serif!important;font-size:24px!important;line-height:1!important}
+html body .phone .hero .sarr2{z-index:6}
+body:has(.lkov) .lookcap.big{visibility:hidden}
+html body .lkov .locbtn{border:0;border-bottom:1px solid var(--txt);background:none;padding:0 2px}
+
+/* film grain inside an item: --grain is its strength */
+html body .phone .sheet:has(.iv){--grain:.45;position:relative}
+html body .phone .sheet:has(.iv)::after{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:url(../../app/grain.png) 0 0/200px;opacity:var(--grain);animation:wdgrain .9s steps(1) infinite}
+@keyframes wdgrain{0%{background-position:0 0}20%{background-position:61px 23px}40%{background-position:17px 109px}60%{background-position:133px 71px}80%{background-position:89px 147px}}
+@media (prefers-reduced-motion:reduce){html body .phone .sheet:has(.iv)::after{animation:none}}
+
+/* black stand-in mannequin (mannequin.js) */
+.bmdoll{position:absolute;z-index:1;top:22px;bottom:4px;left:50%;aspect-ratio:608/1200;transform:translateX(-50%);touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.bmdoll:active{cursor:grabbing}
+.bmdoll{background:center/contain no-repeat}
+body:has(.lkov) .bmdoll{opacity:.12}
+
+/* closet categories: one line, sub-types quieter underneath */
+html body .phone .chips:has(>[data-a=filter]){flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;gap:0 22px!important}
+html body .phone .chips:has(>[data-a=filter])::-webkit-scrollbar{display:none}
+html body .phone .chips:has(>[data-a=filter]) .chip{flex:none;padding-inline:0!important}
+html body .phone .chips.subk{margin-top:-14px!important}
+html body .phone .chips.subk .chip{font-size:12px!important;color:#a8705d!important;border-color:transparent!important;box-shadow:none!important;text-decoration:none!important}
+html body .phone .chips.subk .chip[aria-pressed=true]{color:var(--txt)!important}
+
+/* item screen: same air above the title as the other screens, clear of the phone's status bar */
+html body .phone .sheet:has(.iv){border:0!important;padding-top:calc(40px + env(safe-area-inset-top,0px))!important;padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))!important;gap:14px!important}
+html body .phone .sheet:has(.iv)>.row .x{margin-top:-2px}
+
+/* closet views: 01 ordered / 02 scattered, two quiet labels in place of the bar that cut across the clothes */
+html body .phone .cviews{display:flex;justify-content:space-between;align-items:baseline;border-bottom:var(--rule);padding-bottom:9px}
+html body .phone .cviews button{border:0;background:none;padding:12px 0 0;min-height:36px;color:#b8968a;font:500 14px/1.2 inherit;font-family:inherit;transition:color .22s ease;cursor:pointer}
+html body .phone .cviews button[aria-pressed=true]{color:var(--txt)}
+html body .phone .cviews i{font-style:normal;font-size:11px;margin-inline-end:7px;font-variant-numeric:tabular-nums}
+@media(hover:hover){html body .phone .cviews button[aria-pressed=false]:hover{color:#8a5742}}
+html body .phone .czoom:not(:focus-within){opacity:0;pointer-events:none}
+html body .phone .cloud{background:#f0f0f0;height:clamp(360px,calc(100dvh - 352px),760px)!important}
+html body .phone .cloud .cb{mix-blend-mode:multiply;will-change:auto} /* the photo's own background disappears instead of covering the garment behind it */
+html body .phone .cloud .cb img{filter:brightness(1.0667)}
+
+/* opening screen: the line sits right under the logo */
+html body .onb .ob-wm{margin-bottom:-12px!important}
+html body .onb .ob-wm+.sub{line-height:1.2!important}
