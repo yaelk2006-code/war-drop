@@ -1171,7 +1171,8 @@ var st=document.createElement('style');st.textContent='.hero .stagebox{overflow:
 })();
 (function(){var st=document.createElement('style');st.textContent='.gsw{display:none!important}.hero .stagebox{margin-top:86px!important}.hero .hudtags{top:10px!important}';document.head.appendChild(st)})();
 (function(){var st=document.createElement('style');st.textContent='.phone:not(:has(.onb)){color:var(--txt)}.phone:not(:has(.onb)) .chip,.phone:not(:has(.onb)) .btn,.phone:not(:has(.onb)) .pill,.phone:not(:has(.onb)) .tag,.phone:not(:has(.onb)) .x,.phone:not(:has(.onb)) .badge{color:var(--txt)}.phone:not(:has(.onb)) .chip[aria-pressed="true"],.phone:not(:has(.onb)) .seg button[aria-pressed="true"]{color:#0B0B0C}.phone:not(:has(.onb)) .btn.primary,.phone:not(:has(.onb)) .cflip{color:#0B0B0C}.phone:not(:has(.onb)) .wordmark,.phone:not(:has(.onb)) h1,.phone:not(:has(.onb)) h2{color:var(--txt)}.phone:not(:has(.onb)) h2.h{color:var(--accent)}.phone:not(:has(.onb)) .muted,.phone:not(:has(.onb)) .note{color:var(--ink-2)}.hero,.hero *{--ink:#161616}.hero .ibtn,.hero .ibtn.big,.hero .hud .pill,.hero .infob{color:var(--txt)}';document.head.appendChild(st)})();
-function findSheetHTML(){return '<div class="sheet-wrap" data-a="sheetBg"><div class="sheet" role="dialog" aria-label="חיפוש בארון"><div class="row"><span></span><button class="x" data-a="addClose" aria-label="סגירה">'+svgI('x')+'</button></div>'+findClosetHTML()+'</div></div>'}
+function findSheetHTML(){return '<div class="sheet-wrap" data-a="sheetBg"><div class="sheet" role="dialog" aria-label="חיפוש בארון"><div class="row"><span></span><button class="x" data-a="addClose" aria-label="סגירה">'+svgI('x')+'</button></div>'+findTabsHTML()+(S.ftab==='place'?placeSectionHTML():findClosetHTML())+'</div></div>'}
+function findTabsHTML(){var p=S.ftab==='place';return '<div class="ftabs" role="tablist"><button class="ftab'+(p?'':' on')+'" role="tab" aria-selected="'+(!p)+'" data-a="ftab" data-v="closet">בארון<small>פריטים שלי</small></button><button class="ftab'+(p?' on':'')+'" role="tab" aria-selected="'+p+'" data-a="ftab" data-v="place">מקום<small>מה ללבוש לשם</small></button></div>'}
 (function(){
 var st=document.createElement('style');st.textContent='.hero .infob.srch{border:0!important;padding:0 6px!important;display:inline-flex!important;align-items:center}.hero .infob.srch svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round}';document.head.appendChild(st);
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-a="findOpen"]');if(!b)return;S.sheet='find';render(true)});
@@ -2169,7 +2170,8 @@ document.addEventListener('click',function(e){
       S.why='';S.anim=true;S.sheet=false;S.tab='home';render();break}
     case 'cview':S.cview=v;render(true);break;
     case 'tagf':S.tag=S.tag===v?null:v;render(true);break;
-    case 'locOpen':if(window.__closeOv)window.__closeOv();S.sheet='loc';render(true);break;
+    case 'locOpen':if(window.__closeOv)window.__closeOv();S.sheet='find';S.ftab='place';render(true);break;
+    case 'ftab':S.ftab=v==='place'?'place':'closet';render(true);break;
     case 'locSearch':locSearch();break;
     case 'locPick':locPick(+v);break;
     case 'locClear':S.loc=null;S.wx=null;S.event=S.event;regen(true);render(true);if(window.__wxGo)window.__wxGo();break;

@@ -218,3 +218,9 @@ html body .phone .hero .gh img{width:100%!important;height:auto!important;opacit
 /* small look previews: no frame; an opaque light-grey silhouette so the letters behind are hidden by the doll's own shape */
 html body .phone .hero .gh{background:none!important;box-shadow:none!important;border:0!important;border-radius:0!important;padding:0!important;opacity:1!important;mix-blend-mode:normal!important;filter:none!important;width:64px!important}
 html body .phone .hero .gh img{width:100%!important;height:auto!important;opacity:1!important;filter:brightness(0) invert(.8)!important}
+
+/* search sheet: two clearly different categories */
+html body .phone .ftabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:2px 0 18px}
+html body .phone .ftab{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 8px;border:1px solid rgba(107,27,5,.25);border-radius:14px;background:none;color:#6b1b05;font-family:'Narkiss Text',serif;font-size:19px;cursor:pointer}
+html body .phone .ftab small{font-size:12px;opacity:.7}
+html body .phone .ftab.on{background:#6b1b05;color:#f0f0f0;border-color:#6b1b05}
