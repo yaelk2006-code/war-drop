@@ -60,5 +60,14 @@ html body .phone .sheet .btn.primary.full{border-top:1px solid var(--txt)!import
 /* avatar stands in front of the sentence, a little to the left so the words stay readable */
 html body .phone .hero .stagebox>:is(.photoav,.stage3d,#wdnew,#wd3d){z-index:1}
 html body .phone .hero .stagebox>.photoav{translate:-12% 0}
-html body .phone .hero .ghosts .gcol:first-child{display:none}
+html body .phone .hero .ghosts{display:none!important}
+html body .phone .hero .dock .infob[data-a=whyOpen]{font-family:'Canela HLAR',serif!important;font-size:24px!important;line-height:1!important}
 html body .phone .hero .sarr2{z-index:6}
+body:has(.lkov) .lookcap.big{visibility:hidden}
+html body .lkov .locbtn{border:0;border-bottom:1px solid var(--txt);background:none;padding:0 2px}
+
+/* film grain inside an item: --grain is its strength */
+html body .phone .sheet:has(.iv){--grain:.45;position:relative}
+html body .phone .sheet:has(.iv)::after{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:url(grain.png) 0 0/200px;opacity:var(--grain);animation:wdgrain .9s steps(1) infinite}
+@keyframes wdgrain{0%{background-position:0 0}20%{background-position:61px 23px}40%{background-position:17px 109px}60%{background-position:133px 71px}80%{background-position:89px 147px}}
+@media (prefers-reduced-motion:reduce){html body .phone .sheet:has(.iv)::after{animation:none}}

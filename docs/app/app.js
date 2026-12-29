@@ -867,7 +867,7 @@ function homeHTML(){
   if(photo)h+='<button class="sarr2 l" data-a="sugNext" aria-label="הצעה הבאה"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="sarr2 r" data-a="sugPrev" aria-label="הצעה קודמת"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><button class="favb'+(favIdx()>-1?' on':'')+'" data-a="fav" aria-label="שמירה למועדפים" aria-pressed="'+(favIdx()>-1)+'"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.600a4.3 4.3 0 0 1 7.500 2.700c0 5.600-7.500 10.200-7.500 10.200z"/></svg></button><span class="hint mono">גררי להטיה</span>';else if(G3.ok)h+='<span class="hint mono">גררי לסיבוב · צבטי לזום</span>';
   h+=(photo?'':'<button class="wbtn" data-a="goCloset" aria-label="לארון הווירטואלי">'+svgI('wardrobe')+'</button>')+'</div>';
   h+='<div class="dock">'+(G3.model?'<p class="dwhy">הדמות שהעלית מוצגת עם הבגדים שלה. התאמת לוק פועלת רק על הדמות הרגילה.</p>':'')
-    +(photo?'<div class="sugstrip" id="sugstrip" aria-label="החליקי בין הצעות"><div class="sdots">'+dotsHTML()+'</div><button class="infob" data-a="whyOpen">הלוק</button><button class="infob srch" data-a="findOpen" aria-label="חיפוש בארון">'+svgI('find')+'</button></div><div class="catbar">'+(S.evOpen?evRowHTML():'')+'<div class="catrow"><button class="catbtn" data-a="evToggle" aria-expanded="'+!!S.evOpen+'">'+esc(S.catPicked?((EV.filter(function(e){return e.id===S.event})[0]||{}).l||'קטגוריות'):'קטגוריות')+'<span class="car">▴</span></button><button class="catshuf" data-a="sugNext" aria-label="עוד הצעה באותה קטגוריה">'+svgI('shuffle')+'</button></div></div>':'<div class="dockrow"><button class="ibtn" data-a="pvPhoto">'+svgI('home')+'התמונה שלי</button><button class="ibtn" data-a="shuffle">'+svgI('shuffle')+'עוד אפשרות</button><button class="ibtn" data-a="tune">'+svgI('tune')+'התאמה</button><button class="ibtn" data-a="save">'+svgI('save')+(S.editingSaved?'עדכני':'שמרי')+'</button><button class="ibtn" data-a="share">'+svgI('share')+'שתפי</button></div>')
+    +(photo?'<div class="sugstrip" id="sugstrip" aria-label="החליקי בין הצעות"><div class="sdots">'+dotsHTML()+'</div><button class="infob" data-a="whyOpen" aria-label="למה הלוק הזה?">?</button><button class="infob srch" data-a="findOpen" aria-label="חיפוש בארון">'+svgI('find')+'</button></div><div class="catbar">'+(S.evOpen?evRowHTML():'')+'<div class="catrow"><button class="catbtn" data-a="evToggle" aria-expanded="'+!!S.evOpen+'">'+esc(S.catPicked?((EV.filter(function(e){return e.id===S.event})[0]||{}).l||'קטגוריות'):'קטגוריות')+'<span class="car">▴</span></button><button class="catshuf" data-a="sugNext" aria-label="עוד הצעה באותה קטגוריה">'+svgI('shuffle')+'</button></div></div>':'<div class="dockrow"><button class="ibtn" data-a="pvPhoto">'+svgI('home')+'התמונה שלי</button><button class="ibtn" data-a="shuffle">'+svgI('shuffle')+'עוד אפשרות</button><button class="ibtn" data-a="tune">'+svgI('tune')+'התאמה</button><button class="ibtn" data-a="save">'+svgI('save')+(S.editingSaved?'עדכני':'שמרי')+'</button><button class="ibtn" data-a="share">'+svgI('share')+'שתפי</button></div>')
     +'</div></section>';
   return h;
 }
@@ -2250,14 +2250,16 @@ function lookCapHTML(){
   var c=ctxNow(),lum=0,n=0;
   ks.forEach(function(k){var o=COLORS[pcs[k].color];if(!o)return;var m=/#(..)(..)(..)/.exec(o.h);lum+=(parseInt(m[1],16)*.3+parseInt(m[2],16)*.59+parseInt(m[3],16)*.11);n++});
   lum=n?lum/n:128;
-  var tone=lum>170?'בהיר':lum<90?'אלגנטי':'רגוע';
-  var air=c.temp>=27?'קליל ואוורירי':c.temp>=20?'נעים וקליל':c.temp>=13?'שכבתי ומחמם':'חם ועוטף';
-  var day=c.rain?'יום גשום':c.temp>=22?'יום שמשי':'יום קריר';
-  var evp={work:'ליום עבודה',social:'ליציאה עם חברות',date:'לדייט',formal:'לאירוע',casual:'לשוטטות',sport:'לאימון'}[c.event]||'ליום רגיל';
-  var where=S.loc?' · '+S.loc.name.split(',')[0]:'';
-  var full=air+' ו'+tone+' ל'+day+', '+evp+where,W=(air+' ו'+tone+' ל'+day+' '+evp+where).replace(/<[^>]*>/g,'').split(/\s+/).filter(Boolean);
+  /* one natural sentence: look + weather word + style word + occasion + kind of day + place */
+  var air=c.temp>=27?'אוורירי':c.temp>=20?'קליל':c.temp>=13?'חמים':'חם';
+  var style={sport:'נוח',casual:'נינוח',formal:'חגיגי'}[c.event]||(lum>170?'רענן':lum<90?'אלגנטי':'רגוע');
+  var day=c.rain?'גשום':c.temp>=27?'חם':c.temp>=20?'נעים':c.temp>=13?'קריר':'קר';
+  var std={work:'ליום עבודה',social:'ליציאה עם חברות ביום',date:'לדייט ביום',formal:'לאירוע ביום',casual:'לקפה ושוטטות ביום',sport:'לאימון ביום'};
+  var occ=c.event===S.event?std[c.event]:null;if(!occ)occ='ל'+c.label+' ביום';
+  var city=S.loc?S.loc.name.split(',')[0].trim():'',where=city?' ב'+(/^[א-ת]/.test(city)?'':'-')+city:'';
+  var full='לוק '+air+' ו'+style+' '+occ+' '+day+where,W=full.split(/\s+/).map(esc);
   var wide=Math.max.apply(null,W.map(function(w){return w.length}));
-  return '<p class="lookcap big" style="--n:'+W.length+';--m:'+wide+'" aria-label="'+esc(full.replace(/<[^>]*>/g,''))+'">'+W.map(function(w){return '<span>'+w+'</span>'}).join(' ')+'</p>';
+  return '<p class="lookcap big" style="--n:'+W.length+';--m:'+wide+'" aria-label="'+esc(full)+'">'+W.map(function(w){return '<span>'+w+'</span>'}).join(' ')+'</p>';
 }
 function locSheetHTML(){
   return '<div class="sheet-wrap" data-a="sheetBg"><div class="sheet" role="dialog" aria-label="מקום"><div class="row"><h2 class="t" style="margin:0;font-size:20px">לאן את הולכת?</h2><button class="x" data-a="addClose" aria-label="סגירה">'+svgI('x')+'</button></div>'+placeSectionHTML()+'</div></div>';
