@@ -2250,7 +2250,7 @@ function lookCapHTML(){
   var c=ctxNow(),lum=0,n=0;
   ks.forEach(function(k){var o=COLORS[pcs[k].color];if(!o)return;var m=/#(..)(..)(..)/.exec(o.h);lum+=(parseInt(m[1],16)*.3+parseInt(m[2],16)*.59+parseInt(m[3],16)*.11);n++});
   lum=n?lum/n:128;
-  var tone=lum>170?'בהיר':lum<90?'כהה ואלגנטי':'רגוע';
+  var tone=lum>170?'בהיר':lum<90?'אלגנטי':'רגוע';
   var air=c.temp>=27?'קליל ואוורירי':c.temp>=20?'נעים וקליל':c.temp>=13?'שכבתי ומחמם':'חם ועוטף';
   var day=c.rain?'יום גשום':c.temp>=22?'יום שמשי':'יום קריר';
   var evp={work:'ליום עבודה',social:'ליציאה עם חברות',date:'לדייט',formal:'לאירוע',casual:'לשוטטות',sport:'לאימון'}[c.event]||'ליום רגיל';

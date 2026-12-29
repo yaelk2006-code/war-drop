@@ -56,3 +56,9 @@ html body .phone .sheet .ivs{height:100%}
 html body .phone .sheet .ob-go{margin-top:4px;padding:14px 0 6px}
 html body .phone .sheet .chips:empty{display:none}
 html body .phone .sheet .btn.primary.full{border-top:1px solid var(--txt)!important;font-size:20px!important;font-weight:400!important;min-height:56px!important;justify-content:flex-start!important}
+
+/* avatar stands in front of the sentence, a little to the left so the words stay readable */
+html body .phone .hero .stagebox>:is(.photoav,.stage3d,#wdnew,#wd3d){z-index:1}
+html body .phone .hero .stagebox>.photoav{translate:-12% 0}
+html body .phone .hero .ghosts .gcol:first-child{display:none}
+html body .phone .hero .sarr2{z-index:6}
