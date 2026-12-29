@@ -266,7 +266,7 @@ body:has(.sheet-wrap):not(.edon) #edbtn{display:none}
 .phone .gi2 .nm{font-family:var(--font-body)!important;font-style:normal!important;letter-spacing:0!important;word-spacing:0!important;font-size:13px!important;line-height:1.25}
 
 /* no-doll: the avatar is off for now (WD_DOLL in library.js) */
-.no-doll .stagebox>:is(#wdnew,#wd3d,#wd3dmsg,.photoav,.av3d,.ghosts,.sarr2,.favb,canvas,svg){display:none!important}
+.no-doll .stagebox>:is(#wdnew,#wd3d,#wd3dmsg,.photoav,.av3d,.ghosts,.sarr2,canvas,svg){display:none!important}
 .no-doll .lkov svg{display:none!important}
 
 /* the look sentence: huge Canela, one word per line, on the right and behind the doll. --n = lines, --m = letters in the longest word */

@@ -147,7 +147,7 @@ html body .phone .ob-sel select{-webkit-appearance:none;appearance:none;border-r
 html body .phone .ob-skip{text-decoration:none!important;border-bottom:0!important;box-shadow:none!important}
 
 /* no black: filled primary buttons use the palette brown */
-html body .phone .btn.primary.full{background:#6b1b05!important;color:#f0f0f0!important;border-color:#6b1b05!important}
+html body .phone #eyegrp .btn.primary.full,html body .phone .onb .btn.primary.full{background:#6b1b05!important;color:#f0f0f0!important;border-color:#6b1b05!important;border-radius:14px!important}
 
 /* eye colours: even 3-column grid */
 html body .phone .chips.eyegrid{display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:10px!important}
@@ -175,3 +175,15 @@ html body .phone .cviews button[aria-pressed=true] span{display:inline}
 /* home row: date and temperature together on the right */
 html body .phone .hero .hudtags .hrow{justify-content:flex-start!important;gap:14px!important}
 html body .phone .hero .hudtags .hrow .tag.num{text-align:right!important}
+
+/* save-look bookmark: small, bottom-left of the stage, next to the doll */
+html body .phone .hero .stagebox .favb{display:grid!important;top:auto!important;bottom:10px!important;left:18px!important;right:auto!important;width:30px!important;height:30px!important;border:0!important;background:none!important;opacity:.8!important;z-index:6!important}
+html body .phone .hero .stagebox .favb svg{width:20px!important;height:20px!important}
+
+/* doll rotate handle */
+html body .phone .hero .stagebox .bmrot{position:absolute;z-index:6;right:18px;left:auto;bottom:10px;width:34px;height:34px;border:0;border-radius:50%;background:none;color:var(--txt);opacity:.7;display:grid;place-items:center;padding:0;touch-action:none;cursor:ew-resize}
+
+/* wardrobe: "manual build" bigger, own line at the right, above the search */
+html body .phone [data-a=buildOpen]{font-size:20px!important;font-weight:500!important;min-height:44px!important}
+html body .phone :has(>[data-a=buildOpen]){flex-wrap:wrap!important}
+html body .phone :has(>[data-a=buildOpen])>[data-a=buildOpen]{order:-5!important;flex:0 0 100%!important;justify-content:flex-start!important;text-align:right!important}
