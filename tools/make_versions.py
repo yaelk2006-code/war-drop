@@ -1,0 +1,38 @@
+#!/usr/bin/env python3
+"""Rebuild docs/versions/: one openable copy of the app per listed commit.
+Add a line to V (newest first) and run from the repo root. Heavy files (avatar data, photos, fonts) are shared with docs/app."""
+import subprocess,re,os,html,shutil
+V=[ # number, commit, date, title
+ (10,'db1b5f8','29.12.2026','תמונות הפריט עם חיצים בצדדים'),
+ (9,'32239f3','29.12.2026','מאגר בגדים חדש: חזית, גב ותקריב'),
+ (8,'a235905','29.12.2026','מצב עריכה לכל אלמנט, ותצוגה מפוזרת כענן'),
+ (7,'904a2af','29.12.2026','בלי כפתור הסגנון האחר'),
+ (6,'21f933e','28.12.2026','עריכה בסיסית על כל אלמנט'),
+ (5,'d2b822f','28.12.2026','גופנים: Canela ונרקיס טקסט'),
+ (4,'f1c7ac3','28.12.2026','מצב עריכה ראשון'),
+ (3,'913145d','27.12.2026','חיפוש מקום בתוך "הלוק" ומשפט מתחת לדמות'),
+ (2,'4e71b4b','27.12.2026','סינון לפי צבע ותמונת מקום ברקע'),
+ (1,'b4165a9','26.12.2026','הגרסה הראשונה ב-GitHub'),
+]
+def show(c,p):
+    r=subprocess.run(['git','show',f'{c}:{p}'],capture_output=True);return r.stdout.decode('utf8') if r.returncode==0 else None
+out='docs/versions'
+for n,c,d,t in V:
+    dst=f'{out}/{n}';shutil.rmtree(dst,ignore_errors=True);os.makedirs(dst)
+    for f in ('app.js','edit.js','library.js','cloud.js','itemview.js'):
+        s=show(c,'docs/app/'+f)
+        if s is not None: open(f'{dst}/{f}','w',encoding='utf8').write(s)
+    open(f'{dst}/app.css','w',encoding='utf8').write(show(c,'docs/app/app.css').replace('url(fonts/','url(../../app/fonts/'))
+    h=show(c,'docs/app/index.html')
+    # each version keeps its own saved data, so opening an old one never touches the current app
+    iso="<script>(function(){var P=Storage.prototype,k='v%d:',g=P.getItem,s=P.setItem,r=P.removeItem;P.getItem=function(a){return g.call(this,k+a)};P.setItem=function(a,b){return s.call(this,k+a,b)};P.removeItem=function(a){return r.call(this,k+a)}})();</script>"%n
+    h=re.sub(r'(href|src)="(app\.css|app\.js|edit\.js|library\.js|cloud\.js|itemview\.js)(\?v=\d+)?"',lambda m:f'{m[1]}="../versions/{n}/{m[2]}"',h)
+    h=h.replace('<meta charset="utf-8">','<meta charset="utf-8">\n<base href="../../app/">\n'+iso,1).replace('<title>war-drop</title>',f'<title>war-drop גרסה {n}</title>')
+    open(f'{dst}/index.html','w',encoding='utf8').write(h)
+li=''.join(f'<li><a href="{n}/"><b>{n}</b><span>{html.escape(t)}</span><time>{d}</time></a></li>' for n,c,d,t in V)
+open(out+'/index.html','w',encoding='utf8').write(f'''<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>גרסאות war-drop</title>
+<style>@font-face{{font-family:'Narkiss Text';src:url(../app/fonts/NarkissText-Regular.woff2)}}@font-face{{font-family:'Canela HLAR';src:url(../app/fonts/CanelaHLAR-Light.woff2)}}
+body{{margin:0;background:#f5f5f3;color:#111;font:400 17px/1.45 'Narkiss Text',sans-serif}}main{{max-width:640px;margin:0 auto;padding:48px 20px 64px}}h1{{font:300 40px/1.1 'Canela HLAR',serif;margin:0 0 8px}}p{{margin:0 0 28px;color:#555}}ul{{list-style:none;margin:0;padding:0;border-top:1px solid #111}}
+li a{{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:baseline;padding:16px 0;border-bottom:1px solid #d5d5d0;color:inherit;text-decoration:none}}li a:hover span,li a:focus-visible span{{text-decoration:underline;text-underline-offset:4px}}b{{font:300 26px/1 'Canela HLAR',serif}}time{{color:#666;font-size:14px}}</style></head>
+<body><main><h1>גרסאות war-drop</h1><p>לחיצה פותחת את האפליקציה כפי שהייתה באותה גרסה. <a href="../app/" style="color:inherit">הגרסה הנוכחית</a></p><ul>{li}</ul></main></body></html>''')
