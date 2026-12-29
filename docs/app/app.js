@@ -930,11 +930,13 @@ function closetBodyHTML(){
 }
 function closetHTML(){
   var F=[['all','הכל'],['top','חולצות'],['bottom','תחתונים'],['dress','שמלות'],['outer','שכבות עליונות'],['shoes','נעליים']];
+  var fk=String(S.filter).indexOf('k:')===0&&KINDS[S.filter.slice(2)]?KINDS[S.filter.slice(2)].slot:S.filter; /* open category, also when a sub-type is picked */
+  F=F.filter(function(f){return f[0]==='all'||f[0]===fk||shown().some(function(i){return KINDS[i.kind].slot===f[0]})}); /* only categories she has */
   var h='<div class="row"><div><p class="muted"><span class="num">'+shown().length+'</span> פריטים</p></div><div class="row" style="gap:8px"><button class="btn" data-a="buildOpen">הרכבה ידנית</button><button class="btn primary" data-a="addOpen">'+svgI('plus')+'פריט חדש</button></div></div>';
   if(S.closet.some(function(i){return i.sample}))h+='<p class="note">הפריטים כאן הם דוגמאות להתחלה. לחצי על פריט כדי להלביש, לערוך או להסיר אותו.</p>';
   h+='<label class="search" for="q">'+svgI('find')+'<input id="q" type="text" value="'+esc(S.q)+'" placeholder="חיפוש לפי שם או סוג…" autocomplete="off"></label>';
   h+='<div class="chips" role="group" aria-label="תגיות">'+EV.filter(function(e){return !e.base}).map(function(e){return '<button class="chip" data-a="tagf" data-v="'+e.id+'" aria-pressed="'+(S.tag===e.id)+'"># '+esc(e.l)+'</button>'}).join('')+'</div>';
-  h+='<div class="chips">'+F.map(function(f){return '<button class="chip" data-a="filter" data-v="'+f[0]+'" aria-pressed="'+(S.filter===f[0])+'">'+f[1]+'</button>'}).join('')+'</div>';
+  h+='<div class="chips">'+F.map(function(f){return '<button class="chip" data-a="filter" data-v="'+f[0]+'" aria-pressed="'+(fk===f[0])+'">'+f[1]+'</button>'}).join('')+'</div>';
   h+=colorChipsHTML();
   h+='<div id="cbody" class="page" style="gap:18px">'+closetBodyHTML()+'</div>';
   return h;
@@ -1517,7 +1519,11 @@ var _rf=render;render=function(){var x=_rf.apply(this,arguments);setTimeout(fixR
 })();
 (function(){
 var _cb=closetBodyHTML;closetBodyHTML=function(){var f=S.filter;if(typeof f==='string'&&f.indexOf('k:')===0){var first=document.querySelector('[data-a=filter]');var allId=first?first.getAttribute('data-v'):'all';var real=S.closet,k=f.slice(2);S.closet=real.filter(function(i){return i.kind===k});S.filter=allId;try{return _cb()}finally{S.closet=real;S.filter=f}}return _cb()};
-function addKinds(){var fb=document.querySelector('[data-a=filter]');if(!fb)return;var box=fb.parentElement;if(box.querySelector('[data-v^="k:"]'))return;Object.keys(KINDS).forEach(function(k){var b=document.createElement('button');b.className=fb.className||'chip';b.setAttribute('data-a','filter');b.setAttribute('data-v','k:'+k);b.setAttribute('aria-pressed',String(S.filter==='k:'+k));b.textContent=KINDS[k].l;box.appendChild(b)})}
+/* sub-types: one quiet line under the open category, only types that are in the closet, only when there is a choice */
+function addKinds(){var fb=document.querySelector('[data-a=filter]');if(!fb)return;var box=fb.parentElement,old=document.querySelector('.chips.subk'),f=String(S.filter),sl=f.indexOf('k:')===0&&KINDS[f.slice(2)]?KINDS[f.slice(2)].slot:f;
+var ks=sl==='all'?[]:Object.keys(KINDS).filter(function(k){return KINDS[k].slot===sl&&shown().some(function(i){return i.kind===k})});if(ks.length<2){if(old)old.remove();return}
+var h=ks.map(function(k){return '<button class="chip" data-a="filter" data-v="'+(f==='k:'+k?sl:'k:'+k)+'" aria-pressed="'+(f==='k:'+k)+'">'+KINDS[k].l+'</button>'}).join('');if(old){if(old.innerHTML!==h)old.innerHTML=h;return}
+var r=document.createElement('div');r.className='chips subk';r.innerHTML=h;box.after(r)}
 var _rk=render;render=function(){var x=_rk.apply(this,arguments);setTimeout(addKinds,0);setTimeout(addKinds,250);return x};setTimeout(addKinds,500);
 })();
 (function(){

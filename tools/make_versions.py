@@ -26,14 +26,14 @@ def show(c,p):
 out='docs/versions'
 for n,c,d,t in V:
     dst=f'{out}/{n}';shutil.rmtree(dst,ignore_errors=True);os.makedirs(dst)
-    for f in ('app.js','edit.js','library.js','cloud.js','itemview.js','editorial.css'):
+    for f in ('app.js','edit.js','library.js','cloud.js','itemview.js','mannequin.js','editorial.css'):
         s=show(c,'docs/app/'+f)
         if s is not None: open(f'{dst}/{f}','w',encoding='utf8').write(s.replace('url(grain.png)','url(../../app/grain.png)'))
     open(f'{dst}/app.css','w',encoding='utf8').write(show(c,'docs/app/app.css').replace('url(fonts/','url(../../app/fonts/'))
     h=show(c,'docs/app/index.html')
     # each version keeps its own saved data, so opening an old one never touches the current app
     iso="<script>(function(){var P=Storage.prototype,k='v%d:',g=P.getItem,s=P.setItem,r=P.removeItem;P.getItem=function(a){return g.call(this,k+a)};P.setItem=function(a,b){return s.call(this,k+a,b)};P.removeItem=function(a){return r.call(this,k+a)}})();</script>"%n
-    h=re.sub(r'(href|src)="(app\.css|editorial\.css|app\.js|edit\.js|library\.js|cloud\.js|itemview\.js)(\?v=\d+)?"',lambda m:f'{m[1]}="../versions/{n}/{m[2]}"',h)
+    h=re.sub(r'(href|src)="(app\.css|editorial\.css|app\.js|edit\.js|library\.js|cloud\.js|itemview\.js|mannequin\.js)(\?v=\d+)?"',lambda m:f'{m[1]}="../versions/{n}/{m[2]}"',h)
     h=h.replace('<meta charset="utf-8">','<meta charset="utf-8">\n<base href="../../app/">\n'+iso,1).replace('<title>war-drop</title>',f'<title>war-drop גרסה {n}</title>')
     open(f'{dst}/index.html','w',encoding='utf8').write(h)
 li=''.join(f'<li><a href="{n}/"><b>{n}</b><span>{html.escape(t)}</span><time>{d}</time></a></li>' for n,c,d,t in V)
