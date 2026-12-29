@@ -239,3 +239,5 @@ html body .phone .hero .stagebox .bmrot{left:10px!important;bottom:30px!importan
 
 /* "מקום" among the categories: set apart, filled */
 html body .phone .evc.evplace{background:#6b1b05!important;color:#f0f0f0!important;border-color:#6b1b05!important;display:inline-flex!important;align-items:center;gap:6px;margin-inline-start:10px}
+/* dock dividers: both straight */
+html body .phone .hero .dock .catbtn,html body .phone .hero .dock .infob{border-radius:0!important}
