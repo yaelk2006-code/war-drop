@@ -920,13 +920,13 @@ function thr(it){return it.img?'<img src="'+esc(it.img)+'" alt="" style="width:1
 function closetBodyHTML(){
   var items=filtered();
   if(!items.length)return '<div class="empty"><b>לא נמצאו פריטים</b>נסי מילה אחרת או הסירי את הסינון.</div>';
-  var scat=S.cview==='rack',fab='<button class="cflip" data-a="cflip" aria-label="החלפת תצוגה">'+(scat?'תצוגה מסודרת':'תצוגה מפוזרת')+'</button>';
+  var scat=S.cview==='rack',fab='<div class="cviews" role="group" aria-label="תצוגה">'+[['list','01','תצוגה מסודרת'],['rack','02','תצוגה מפוזרת']].map(function(o){return '<button data-a="cflip" data-v="'+o[0]+'" aria-pressed="'+(scat===(o[0]==='rack'))+'"><i>'+o[1]+'</i>'+o[2]+'</button>'}).join('')+'</div>';
   if(scat){
-    return '<div class="cloud" role="group" aria-label="מאגר הפריטים. גוררים או גוללים כדי לסובב, צובטים כדי להתקרב">'+items.map(function(it){
+    return fab+'<div class="cloud" role="group" aria-label="מאגר הפריטים. גוללים כדי להיכנס פנימה, גוררים הצידה כדי לסובב">'+items.map(function(it){
       return '<button class="cb" data-a="viewItem" data-v="'+it.id+'" aria-label="'+esc(it.name)+'">'+(it.img?'<img src="'+esc(it.img)+'" alt="" draggable="false">':'<div class="thumb">'+th(it)+'</div>')+'</button>';
-    }).join('')+'<div class="czoom"><button data-cz="in" aria-label="התקרבות">+</button><button data-cz="out" aria-label="התרחקות">−</button></div></div>'+fab;
+    }).join('')+'<div class="czoom"><button data-cz="in" aria-label="התקרבות">+</button><button data-cz="out" aria-label="התרחקות">−</button></div></div>';
   }
-  return '<div class="cgrid">'+items.map(function(it){return '<button class="gi2" data-a="viewItem" data-v="'+it.id+'" aria-label="'+esc(it.name)+'"><div class="thumb">'+thr(it)+'</div><span class="nm">'+esc(it.name)+'</span></button>'}).join('')+'</div>'+fab;
+  return fab+'<div class="cgrid">'+items.map(function(it){return '<button class="gi2" data-a="viewItem" data-v="'+it.id+'" aria-label="'+esc(it.name)+'"><div class="thumb">'+thr(it)+'</div><span class="nm">'+esc(it.name)+'</span></button>'}).join('')+'</div>';
 }
 function closetHTML(){
   var F=[['all','הכל'],['top','חולצות'],['bottom','תחתונים'],['dress','שמלות'],['outer','שכבות עליונות'],['shoes','נעליים']];
@@ -2124,7 +2124,7 @@ document.addEventListener('click',function(e){
     case 'shuffle':regen(false);render(true);break;
     case 'sugNext':sugGo(1);break;
     case 'sugPrev':sugGo(-1);break;
-    case 'cflip':S.cview=S.cview==='rack'?'list':'rack';persist();render(true);break;
+    case 'cflip':if((S.cview==='rack')===(v==='rack'))break;S.cview=v==='rack'?'rack':'list';window.__cvNew=1;persist();render(true);break;
     case 'swap':swap(v);render(true);break;
     case 'pick':{
       var pit=S.closet.filter(function(i){return i.id===v})[0];if(!pit)break;
