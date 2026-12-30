@@ -3,12 +3,12 @@
 (function(){
 'use strict';
 if(window.WD_DOLL||window.WD_MANNEQUIN===false)return;
-var N=24,src=function(i){return 'mannequin/'+('0'+i).slice(-2)+'.webp'},pos=0,cache=[],d=null;
+var N=24,src=function(i){return 'mannequin/'+('0'+i).slice(-2)+'.webp?v=2'},pos=0,cache=[],d=null;
 function idx(){return ((Math.round(pos)%N)+N)%N}
 function preload(){if(cache.length)return;for(var i=0;i<N;i++){var im=new Image();im.src=src(i);cache.push(im)}}
 var put=function(){
   var s=document.querySelector('.hero .stagebox');if(!s||s.querySelector('.bmdoll'))return;
-  var b=document.createElement('div');b.className='bmdoll';b.setAttribute('role','img');b.setAttribute('aria-label','בובת חלון שחורה. גרירה מסובבת אותה');b.style.backgroundImage='url('+src(idx())+')';s.appendChild(b);var rb=document.createElement('button');rb.className='bmrot';rb.type='button';rb.setAttribute('aria-label','סיבוב הבובה: גררי הצידה');rb.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v4.5h-4.5"/></svg>';s.appendChild(rb);
+  var b=document.createElement('div');b.className='bmdoll';b.setAttribute('role','img');b.setAttribute('aria-label','הבובה. גרירה מסובבת אותה');b.style.backgroundImage='url('+src(idx())+')';s.appendChild(b);var rb=document.createElement('button');rb.className='bmrot';rb.type='button';rb.setAttribute('aria-label','סיבוב הבובה: גררי הצידה');rb.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v4.5h-4.5"/></svg>';s.appendChild(rb);
   setTimeout(preload,1200);
 }
 function turn(v){pos=v;var b=document.querySelector('.bmdoll');if(b)b.style.backgroundImage='url('+src(idx())+')'}

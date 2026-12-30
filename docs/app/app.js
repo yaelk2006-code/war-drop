@@ -947,7 +947,7 @@ function looksHTML(){
   if(!S.saved.length)return h+'<div class="empty"><b>עוד אין לוקים שמורים</b>בדף הבית לחצי על הלב ליד לוק שאהבת.</div>';
   h+='<div class="looks">'+S.saved.map(function(sv){
     var pcs=resolve(sv.pieces,sv.ov||{}),ev=EV.filter(function(e){return e.id===sv.event})[0]||EV[0],wx=WX.filter(function(w){return w.id===sv.weather})[0]||WX[1];
-    return '<div class="lcard"><div class="stage"><img src="mannequin/00.webp" alt="" draggable="false" style="position:absolute;inset:34px 8px 30px;width:calc(100% - 16px);height:calc(100% - 64px);object-fit:contain;object-position:center bottom"></div><input type="text" class="rn" data-sv="'+sv.id+'" value="'+esc(sv.name||'')+'" placeholder="'+esc(ev.l)+'" aria-label="שם הלוק" autocomplete="off"><div class="muted">'+esc(ev.l)+' · <span class="num">'+wx.t+'°</span></div><div class="row"><button class="btn small" data-a="loadSaved" data-v="'+sv.id+'">ללבוש</button><button class="btn small" data-a="delSaved" data-v="'+sv.id+'" aria-label="מחיקת הלוק">'+svgI('x')+'</button></div></div>';
+    return '<div class="lcard"><div class="stage"><img src="mannequin/00.webp?v=2" alt="" draggable="false" style="position:absolute;inset:34px 8px 30px;width:calc(100% - 16px);height:calc(100% - 64px);object-fit:contain;object-position:center bottom"></div><input type="text" class="rn" data-sv="'+sv.id+'" value="'+esc(sv.name||'')+'" placeholder="'+esc(ev.l)+'" aria-label="שם הלוק" autocomplete="off"><div class="muted">'+esc(ev.l)+' · <span class="num">'+wx.t+'°</span></div><div class="row"><button class="btn small" data-a="loadSaved" data-v="'+sv.id+'">ללבוש</button><button class="btn small" data-a="delSaved" data-v="'+sv.id+'" aria-label="מחיקת הלוק">'+svgI('x')+'</button></div></div>';
   }).join('')+'</div>';
   return h;
 }
@@ -1079,7 +1079,7 @@ function ghostsHTML(photo){
   photo=true;
   try{
     ensureAhead();var H=S.hist||[],hi=S.hi==null?0:S.hi;
-    var g=function(i,act){var x=H[i];if(!x)return '';var pcs=resolve(x.pieces||x.look||x,x.ov||{}),ks=Object.keys(pcs).slice(0,3);if(!ks.length)return '';return '<button class="gh" data-a="ghostGo" data-v="'+i+'" tabindex="-1" aria-label="הצעה">'+'<img src="mannequin/00.webp" alt="" draggable="false"><span class="gsw">'+ks.map(function(k){return '<i style="background:'+((COLORS[pcs[k].color]||{}).h||'#999')+'"></i>'}).join('')+'</span>'+'</button>'};
+    var g=function(i,act){var x=H[i];if(!x)return '';var pcs=resolve(x.pieces||x.look||x,x.ov||{}),ks=Object.keys(pcs).slice(0,3);if(!ks.length)return '';return '<button class="gh" data-a="ghostGo" data-v="'+i+'" tabindex="-1" aria-label="הצעה">'+'<img src="mannequin/00.webp?v=2" alt="" draggable="false"><span class="gsw">'+ks.map(function(k){return '<i style="background:'+((COLORS[pcs[k].color]||{}).h||'#999')+'"></i>'}).join('')+'</span>'+'</button>'};
     return '<div class="ghosts"><div class="gcol">'+g(hi-1)+'</div><div class="gcol">'+g(hi+1)+'</div></div>';
   }catch(e){return ''}
 }
