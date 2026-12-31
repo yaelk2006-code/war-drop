@@ -1,0 +1,301 @@
+/* war-drop editorial layer: slim ruled header, Canela headings, small strong sans held to both edges, large pictures, no filled buttons */
+html body .phone:not(:has(.onb)){--rule:1px solid rgba(107,27,5,.28)}
+html body .phone:not(:has(.onb)){--font-mono:'WD Hadash','Narkiss Text',sans-serif}
+html body .phone:not(:has(.onb)) :is(#_,*){letter-spacing:0!important}
+
+/* header: logo on the right, greeting on the left, a hairline under both */
+html body .phone #top:not([hidden]){display:flex!important;flex-direction:row!important;align-items:flex-end!important;justify-content:space-between!important;padding:20px 0 5px!important;margin:0 18px;border-bottom:var(--rule)}
+html body .phone #top .pill{min-height:0!important;padding:0!important;gap:4px!important;font-size:12px!important;line-height:1.2}
+html body .phone #top .pill *{font-size:12px!important;font-weight:500!important;color:var(--txt)!important}
+html body .phone .hero .hud{top:0!important}
+html body .phone .wordmark,html body .phone .hero .hud .wordmark{height:30px!important}
+html body .phone .hero .hudtags{left:18px!important;right:18px!important;inset-inline:18px!important;width:auto!important;top:0!important;translate:0 -52px!important;align-items:stretch!important;gap:0!important;row-gap:0!important}
+html body .phone .hero .hudtags .hgreet{align-self:flex-end!important;font-size:12px!important;line-height:14px!important;height:14px;padding:0!important;min-height:0!important;font-weight:500!important;color:var(--txt)!important}
+html body .phone .hero .hudtags .hgreet *{font-weight:500!important;color:var(--txt)!important;font-size:12px!important}
+html body .phone .hero .hudtags .hrow{display:flex!important;justify-content:space-between!important;border-top:var(--rule);margin-top:10px!important;padding:8px 0 0!important;overflow:visible!important;width:100%!important}
+html body .phone .hero .hudtags .hrow .tag{font-size:12px!important;font-weight:500!important;line-height:1.2!important;padding:0!important;color:var(--txt)!important}
+html body .phone .hero .lookcap.big{top:20px}
+
+/* tabs and dock */
+html body .phone .tabs{border-top:var(--rule)!important}
+html body .phone .hero .dock :is(.infob,.catbtn){font-size:14px!important;font-weight:500!important}
+
+/* split line: one thing on each edge */
+.split{display:flex;justify-content:space-between;align-items:baseline;gap:16px;font-size:13px;font-weight:500;line-height:1.25;color:var(--txt)}
+.split .ivn{font-variant-numeric:tabular-nums}
+
+/* closet */
+html body .phone:not(:has(.onb)) .main:not(.flush){padding:14px 18px 28px!important}
+html body .phone:not(:has(.onb)) .main:not(.flush)>.page{gap:14px!important}
+html body .phone:not(:has(.onb)) .muted{font-size:13px!important;font-weight:500!important;color:var(--txt)!important}
+html body .phone:not(:has(.onb)) :is(.btn,.btn.primary){border:0!important;background:none!important;color:var(--txt)!important;padding:0!important;min-height:36px!important;font-size:13px!important;font-weight:500!important;border-radius:0!important;gap:5px!important}
+html body .phone:not(:has(.onb)) .btn svg{stroke:currentColor!important;width:14px;height:14px}
+html body .phone:not(:has(.onb)) :is(.btn,.cflip,.infob,.catbtn){transition:color .22s ease,opacity .22s ease}
+@media(hover:hover){html body .phone:not(:has(.onb)) :is(.btn,.cflip,.infob,.catbtn):hover{text-decoration:none!important;color:#c08d7c!important}}
+html body .phone:not(:has(.onb)) .row .row{gap:20px!important}
+html body .phone:not(:has(.onb)) .search{border-bottom:var(--rule)!important;padding:0!important;min-height:40px}
+html body .phone:not(:has(.onb)) .search :is(input){border:0!important;font-size:14px!important}
+html body .phone:not(:has(.onb)) .colrow{gap:18px;padding:0}
+html body .phone:not(:has(.onb)) .colrow .chip{padding:0!important;font-size:13px!important;font-weight:400!important}
+html body .phone:not(:has(.onb)) .cgrid{grid-template-columns:1fr 1fr!important;gap:26px 14px!important}
+html body .phone:not(:has(.onb)) .cgrid .gi2{gap:8px!important}
+html body .phone:not(:has(.onb)) .cgrid .gi2::before{content:none!important}
+html body .phone:not(:has(.onb)) .cgrid .gi2 .thumb{aspect-ratio:4/5!important}
+html body .phone:not(:has(.onb)) .cgrid .gi2 .nm{display:flex;justify-content:space-between;gap:10px;font-size:13px!important;font-weight:500!important;color:var(--txt)!important;line-height:1.2!important}
+html body .phone:not(:has(.onb)) .cgrid .gi2 .nm::after{content:counter(ci,decimal-leading-zero);flex:none;font-variant-numeric:tabular-nums}
+html body .phone:not(:has(.onb)) .cflip{background:#f0f0f0!important;color:var(--txt)!important;border:0!important;border-block:var(--rule)!important;align-self:stretch!important;min-height:42px!important;font-size:13px!important;font-weight:500!important;box-shadow:none!important;bottom:0}
+html body .phone .czoom button{border:0;background:none;color:var(--txt)}
+
+/* item */
+html body .phone .sheet{height:100%;max-height:100%!important;max-width:none;border:0!important;padding:14px 18px 22px!important;gap:12px!important}
+html body .phone .sheet:has(.iv) h2.t{font-family:'Canela HLAR','Narkiss Text',serif!important;font-size:34px!important;font-weight:500!important;line-height:.95!important;max-width:9.5em;text-wrap:balance}
+html body .phone .sheet:has(.iv)>.row{align-items:flex-start!important}
+html body .phone .sheet:not(:has(.iv)){height:auto;max-height:92%!important;border-top:1px solid var(--txt)!important}
+html body .phone .sheet .iv{margin-inline:-18px;flex:1;min-height:300px}
+html body .phone .sheet .ivt{flex:1;min-height:0}
+html body .phone .sheet .ivs{height:100%}
+html body .phone .sheet .ob-go{margin-top:4px;padding:14px 0 6px}
+html body .phone .sheet .chips:empty{display:none}
+html body .phone .sheet .btn.primary.full{border-top:1px solid var(--txt)!important;font-size:20px!important;font-weight:400!important;min-height:56px!important;justify-content:flex-start!important}
+
+/* avatar stands in front of the sentence, a little to the left so the words stay readable */
+html body .phone .hero .stagebox>:is(.photoav,.stage3d,#wdnew,#wd3d){z-index:1}
+html body .phone .hero .stagebox>.photoav{translate:-12% 0}
+html body .phone .hero .dock .infob[data-a=whyOpen]{font-family:'Canela HLAR',serif!important;font-size:24px!important;line-height:1!important}
+html body .phone .hero .sarr2{z-index:6}
+body:has(.lkov) .lookcap.big{visibility:hidden}
+html body .lkov .locbtn{border:0;border-bottom:1px solid var(--txt);background:none;padding:0 2px}
+
+/* film grain inside an item: --grain is its strength */
+html body .phone .sheet:has(.iv){--grain:.45;position:relative}
+html body .phone .sheet:has(.iv)::after{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:url(../../app/grain.png) 0 0/200px;opacity:var(--grain);animation:wdgrain .9s steps(1) infinite}
+@keyframes wdgrain{0%{background-position:0 0}20%{background-position:61px 23px}40%{background-position:17px 109px}60%{background-position:133px 71px}80%{background-position:89px 147px}}
+@media (prefers-reduced-motion:reduce){html body .phone .sheet:has(.iv)::after{animation:none}}
+
+/* black stand-in mannequin (mannequin.js) */
+.bmdoll{position:absolute;z-index:1;top:22px;bottom:4px;left:50%;aspect-ratio:608/1200;transform:translateX(-50%);touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.bmdoll:active{cursor:grabbing}
+.bmdoll{background:center/contain no-repeat}
+body:has(.lkov) .bmdoll{opacity:.12}
+
+/* closet categories: one line, sub-types quieter underneath */
+html body .phone .chips:has(>[data-a=filter]){flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;gap:0 22px!important}
+html body .phone .chips:has(>[data-a=filter])::-webkit-scrollbar{display:none}
+html body .phone .chips:has(>[data-a=filter]) .chip{flex:none;padding-inline:0!important}
+html body .phone .chips.subk{margin-top:-14px!important}
+html body .phone .chips.subk .chip{font-size:12px!important;color:#a8705d!important;border-color:transparent!important;box-shadow:none!important;text-decoration:none!important}
+html body .phone .chips.subk .chip[aria-pressed=true]{color:var(--txt)!important}
+
+/* item screen: same air above the title as the other screens, clear of the phone's status bar */
+html body .phone .sheet:has(.iv){border:0!important;padding-top:calc(40px + env(safe-area-inset-top,0px))!important;padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))!important;gap:14px!important}
+html body .phone .sheet:has(.iv)>.row .x{margin-top:-2px}
+
+/* closet views: 01 ordered / 02 scattered, two quiet labels in place of the bar that cut across the clothes */
+html body .phone .cviews{display:flex;justify-content:space-between;align-items:baseline;border-bottom:var(--rule);padding-bottom:9px}
+html body .phone .cviews button{border:0;background:none;padding:12px 0 0;min-height:36px;color:#b8968a;font:500 14px/1.2 inherit;font-family:inherit;transition:color .22s ease;cursor:pointer}
+html body .phone .cviews button[aria-pressed=true]{color:var(--txt)}
+html body .phone .cviews i{font-style:normal;font-size:11px;margin-inline-end:7px;font-variant-numeric:tabular-nums}
+@media(hover:hover){html body .phone .cviews button[aria-pressed=false]:hover{color:#8a5742}}
+html body .phone .czoom:not(:focus-within){opacity:0;pointer-events:none}
+html body .phone .cloud{background:#f0f0f0;height:clamp(360px,calc(100dvh - 352px),760px)!important}
+html body .phone .cloud .cb{mix-blend-mode:multiply;will-change:auto} /* the photo's own background disappears instead of covering the garment behind it */
+html body .phone .cloud .cb img{filter:brightness(1.0667)}
+
+/* opening screen: the line sits right under the logo */
+html body .onb .ob-wm{margin-bottom:-12px!important}
+html body .onb .ob-wm+.sub{line-height:1.2!important}
+
+/* onboarding: step counter + bar start at the right edge, aligned with "דלגי על הכול"; back button goes to the left */
+html body .phone .ob-top>span[style]{display:none!important}
+html body .phone .ob-top .ob-back{order:3}
+html body .phone .ob-top .ob-prog{order:1;text-align:start}
+
+/* onboarding: no hairlines between the rows */
+html body .phone .ob-row{border:0!important}
+
+/* onboarding continue button: shorter arrow, smaller and lighter text */
+html body .phone .ob-go{font-family:'Narkiss Text',serif!important;font-size:17px!important;font-weight:400!important}
+html body .phone .ob-go svg{width:24px!important;stroke-width:.8!important}
+
+/* onboarding: logo and its tagline share the same centre line */
+html body .onb .ob-wm{justify-content:center!important;text-align:center!important}
+html body .onb .ob-wm+.sub{text-align:center!important;margin-inline:auto!important;width:100%!important}
+
+/* onboarding step 1: the three lines are centred like the logo */
+html body .onb .ob-wm~div .ob-row{justify-content:center!important;text-align:center!important}
+html body .onb .ob-wm~div .ob-row>*{text-align:center!important}
+
+/* onboarding back button: plain text with an arrow, no square */
+html body .phone .ob-back{border:0!important;background:none!important;padding:7px 0!important}
+
+/* onboarding: "חזרה" sits on its own line above everything else */
+html body .phone .ob-top{flex-wrap:wrap!important;gap:6px 14px!important}
+html body .phone .ob-top .ob-back{order:-1!important;flex:0 0 100%!important;justify-content:flex-start!important}
+html body .phone .ob-top .ob-prog{flex:1 1 100%!important}
+
+/* onboarding: back stays on the right; the step counter and "skip all" sit on the left */
+html body .phone .ob-top .ob-prog>span{justify-self:end!important;text-align:left!important}
+html body .phone .onbskipall{align-self:flex-end!important}
+
+/* onboarding date fields: soft corners, chevron set well inside the box */
+html body .phone .ob-sel select{-webkit-appearance:none;appearance:none;border-radius:14px!important;padding:14px 34px!important;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none' stroke='%236b1b05' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E")!important;
+  background-repeat:no-repeat!important;background-position:left 16px center!important;background-size:12px 8px!important}
+
+/* onboarding "skip for now": no underline */
+html body .phone .ob-skip{text-decoration:none!important;border-bottom:0!important;box-shadow:none!important}
+
+/* no black: filled primary buttons use the palette brown */
+html body .phone #eyegrp .btn.primary.full,html body .phone .onb .btn.primary.full{background:#6b1b05!important;color:#f0f0f0!important;border-color:#6b1b05!important;border-radius:14px!important}
+
+/* eye colours: even 3-column grid */
+html body .phone .chips.eyegrid{display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:10px!important}
+html body .phone .chips.eyegrid .chip{width:100%!important;justify-content:center!important;text-align:center!important;margin:0!important}
+
+/* full-body photo step: centred title and note */
+html body .onb h1.ob-c,html body .onb p.sub.ob-c{text-align:center!important;margin-inline:auto!important;width:100%!important}
+
+/* note sits tight under the title; "skip for now" removed */
+html body .onb h1.ob-c{margin-bottom:2px!important}
+html body .onb h1.ob-c+p.sub{margin-top:0!important;margin-bottom:18px!important}
+html body .phone .ob-skip{display:none!important}
+html body .onb h1.ob-c+p.sub{margin-top:-14px!important}
+
+/* card numbering sits at the right edge, before the name */
+html body .phone:not(:has(.onb)) .cgrid .gi2 .nm{justify-content:flex-start!important}
+html body .phone:not(:has(.onb)) .cgrid .gi2 .nm::after{order:-1!important}
+
+/* view switch: stacked, numbers only; the label shows only on the active view */
+html body .phone .cviews{flex-direction:column!important;align-items:flex-start!important;gap:0!important}
+html body .phone .cviews button{padding:6px 0 0!important;min-height:28px!important}
+html body .phone .cviews button span{display:none}
+html body .phone .cviews button[aria-pressed=true] span{display:inline}
+
+/* home row: date and temperature together on the right */
+html body .phone .hero .hudtags .hrow{justify-content:flex-start!important;gap:14px!important}
+html body .phone .hero .hudtags .hrow .tag.num{text-align:right!important}
+
+/* save-look bookmark: small, bottom-left of the stage, next to the doll */
+html body .phone .hero .stagebox .favb{display:grid!important;top:auto!important;bottom:10px!important;left:18px!important;right:auto!important;width:30px!important;height:30px!important;border:0!important;background:none!important;opacity:.8!important;z-index:6!important}
+html body .phone .hero .stagebox .favb svg{width:20px!important;height:20px!important}
+
+/* doll rotate handle */
+html body .phone .hero .stagebox .bmrot{position:absolute;z-index:6;right:18px;left:auto;bottom:10px;width:34px;height:34px;border:0;border-radius:50%;background:none;color:var(--txt);opacity:.7;display:grid;place-items:center;padding:0;touch-action:none;cursor:ew-resize}
+
+/* wardrobe: "manual build" bigger, on the right, above the search */
+html body .phone:not(:has(.onb)) [data-a=buildOpen].btn{font-size:20px!important;font-weight:500!important;min-height:44px!important}
+html body .phone:not(:has(.onb)) .row:has(>[data-a=buildOpen]){flex:0 0 100%!important;order:-5!important;justify-content:flex-start!important;margin-bottom:4px!important}
+html body .phone:not(:has(.onb)) .row:has(>.row>[data-a=buildOpen]){flex-wrap:wrap!important}
+
+/* notifications: palette brown, no black */
+html body #toast.old{background:#6b1b05!important;color:#f0f0f0!important;border-radius:14px!important}
+
+/* heart + rotate handle one under the other, bottom-left, above the small look previews */
+html body .phone .hero .stagebox .favb{bottom:176px!important;left:18px!important;right:auto!important}
+html body .phone .hero .stagebox .bmrot{right:auto!important;left:16px!important;bottom:140px!important;translate:none!important}
+/* small look previews at both sides, a bit lighter */
+html body .phone .hero .ghosts{display:flex!important}
+
+/* small look previews: above the headline text, see-through */
+html body .phone .hero .ghosts{z-index:9!important}
+html body .phone .hero .gh{opacity:.5!important;filter:grayscale(1) contrast(1.1)!important;mix-blend-mode:multiply}
+
+/* no rule under the greeting / logo */
+html body .phone .hero .hudtags .hrow{border-top:0!important}
+html body .phone .hero .hud{border-bottom:0!important}
+html body .phone .hero .hudtags,html body .phone .hero .hudtags .hgreet{border:0!important}
+
+/* heart above the rotate arrow, low in the corner under the small look preview */
+html body .phone .hero .stagebox .favb{bottom:38px!important;left:18px!important;right:auto!important}
+html body .phone .hero .stagebox .bmrot{right:auto!important;left:16px!important;bottom:6px!important;translate:none!important}
+html body .phone .hero .stagebox .favb{left:68px!important;bottom:62px!important}
+html body .phone .hero .stagebox .bmrot{left:66px!important;bottom:30px!important}
+
+/* small look previews: light card behind each so the headline doesn't run through them */
+html body .phone .hero .gh{background:#f0f0f0!important;mix-blend-mode:normal!important;opacity:.95!important;border-radius:12px!important;padding:6px 4px 4px!important;width:62px!important;box-shadow:0 0 0 1px rgba(107,27,5,.12)!important;filter:grayscale(1)!important}
+html body .phone .hero .gh img{width:100%!important;height:auto!important;opacity:.75}
+
+/* small look previews: no frame; an opaque light-grey silhouette so the letters behind are hidden by the doll's own shape */
+html body .phone .hero .gh{background:none!important;box-shadow:none!important;border:0!important;border-radius:0!important;padding:0!important;opacity:1!important;mix-blend-mode:normal!important;filter:none!important;width:64px!important}
+html body .phone .hero .gh img{width:100%!important;height:auto!important;opacity:1!important;filter:brightness(0) invert(.8)!important}
+
+/* search sheet: two clearly different categories */
+html body .phone .ftabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:2px 0 18px}
+html body .phone .ftab{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 8px;border:1px solid rgba(107,27,5,.25);border-radius:14px;background:none;color:#6b1b05;font-family:'Narkiss Text',serif;font-size:19px;cursor:pointer}
+html body .phone .ftab small{font-size:12px;opacity:.7}
+html body .phone .ftab.on{background:#6b1b05;color:#f0f0f0;border-color:#6b1b05}
+
+/* every box gets the same soft corners as the name field (10px) */
+html body .phone :is(.btn,.chip,.colchip,label.search,.thumb,.ob-go,.catbtn,.empty,.frow,.cell,.card,.ob-frame,.ob-pick,.ob-opt,.ob-tile,.pill,.tag.btn,.sheet,.sheet-wrap .sheet input,.sheet input,.sheet select,.ob-sel select,.locrow input,.gi2 .thumb,.gi2 img,.ftab,.toast,.bchip,.opt,.opts button,.seg button,[id^=onb] button,.ob-up button,.ob-up label){border-radius:10px!important}
+html body .phone .sheet{border-bottom-left-radius:0!important;border-bottom-right-radius:0!important;border-top-left-radius:22px!important;border-top-right-radius:22px!important}
+html body .phone .gi2 img,html body .phone .thumb img{border-radius:10px!important}
+html body .phone label:has(input[type=file]),html body .phone .onb label,html body .phone .onb input:not([type=range]),html body .phone .onb select{border-radius:10px!important}
+
+/* small look previews move toward the centre; heart + rotate sit at the outer edge */
+html body .phone .hero .ghosts{padding-inline:46px!important;box-sizing:border-box!important}
+html body .phone .hero .stagebox .favb{left:12px!important;bottom:62px!important}
+html body .phone .hero .stagebox .bmrot{left:10px!important;bottom:30px!important}
+
+/* "מקום" among the categories: set apart, filled */
+html body .phone .evc.evplace{background:#6b1b05!important;color:#f0f0f0!important;border-color:#6b1b05!important;display:inline-flex!important;align-items:center;gap:6px;margin-inline-start:10px}
+/* dock dividers: both straight */
+html body .phone .hero .dock .catbtn,html body .phone .hero .dock .infob{border-radius:0!important}
+
+/* "new item" sits above the "manual build" title */
+html body .phone:not(:has(.onb)) .row:has(>[data-a=buildOpen]){flex-wrap:wrap!important;row-gap:2px!important}
+html body .phone:not(:has(.onb)) .row>[data-a=addOpen]{order:-1!important;flex:0 0 100%!important;justify-content:flex-start!important;text-align:right!important}
+html body .phone:not(:has(.onb)) .row:has(>[data-a=buildOpen]){order:2!important}
+
+/* wardrobe header: "new item" then "manual build", both clearly buttons; the count comes after */
+html body .phone:not(:has(.onb)) .row:has(>.row>[data-a=buildOpen])>div:has(>p.muted){order:5!important;flex:0 0 100%!important}
+html body .phone:not(:has(.onb)) .row:has(>[data-a=buildOpen]){order:1!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:10px!important;margin-bottom:10px!important}
+html body .phone:not(:has(.onb)) .row:has(>[data-a=buildOpen])>[data-a=addOpen]{order:1!important;flex:0 0 auto!important;width:auto!important}
+html body .phone:not(:has(.onb)) .row:has(>[data-a=buildOpen])>[data-a=buildOpen]{order:2!important;flex:0 0 auto!important;width:auto!important}
+html body .phone:not(:has(.onb)) .row:has(>[data-a=buildOpen])>.btn{border:1px solid #6b1b05!important;background:none!important;color:#6b1b05!important;border-radius:10px!important;padding:10px 20px!important;min-height:44px!important;font-size:18px!important}
+html body .phone:not(:has(.onb)) .row:has(>[data-a=buildOpen]){flex-direction:column-reverse!important}
+/* item count: small and light, clearly not a button */
+html body .phone:not(:has(.onb)) .row:has(>.row>[data-a=buildOpen])>div:has(>p.muted) p.muted{font-size:12px!important;opacity:.5!important;margin:0 4px!important;letter-spacing:.04em}
+
+/* "place" category: a long rectangle centred under the other categories */
+html body .phone .evrow{justify-content:center!important}
+html body .phone .evc.evplace{flex:0 0 100%!important;width:62%!important;max-width:260px!important;margin:10px auto 0!important;justify-content:center!important;border-radius:10px!important}
+/* wardrobe header buttons: smaller, quieter */
+html body .phone:not(:has(.onb)) .row:has(>[data-a=buildOpen])>.btn{font-size:15px!important;padding:6px 14px!important;min-height:32px!important;border:1px solid rgba(107,27,5,.35)!important;border-radius:10px!important;opacity:.9}
+html body .phone:not(:has(.onb)) .row:has(>[data-a=buildOpen]){gap:6px!important;margin-bottom:4px!important}
+html body .phone .evc.evplace{grid-column:1/-1!important;justify-self:center!important;width:62%!important;max-width:260px!important;margin:10px 0 0!important}
+
+/* pop-up messages: light, elegant, thin brown line */
+html body #toast,html body .toast{background:#f0f0f0!important;color:#6b1b05!important;border:1px solid rgba(107,27,5,.35)!important;border-radius:999px!important;box-shadow:0 6px 22px rgba(107,27,5,.12)!important;font-family:'Narkiss Text',serif!important;font-weight:400!important;font-size:15px!important;letter-spacing:.02em;padding:9px 22px!important;width:max-content!important;max-width:86%!important;inset-inline:0!important;margin-inline:auto!important}
+
+/* search bar: full rounded rectangle, not cut */
+html body .phone label.search{border:1px solid rgba(107,27,5,.4)!important;border-radius:14px!important;padding:12px 16px!important;background:transparent!important;box-shadow:none!important;overflow:visible!important}
+html body .phone label.search input{border:0!important;background:transparent!important;box-shadow:none!important}
+html body .phone:not(:has(.onb)) label.search{border:1px solid rgba(107,27,5,.4)!important;border-radius:14px!important;padding:0 16px!important;min-height:46px!important}
+html body .phone:not(:has(.onb)) label.search :is(input){border:0!important}
+/* new item: no frame, a bit smaller than manual build */
+html body .phone:not(:has(.onb)) .row:has(>[data-a=buildOpen])>.btn:not([data-a=buildOpen]){border:0!important;font-size:13px!important;padding:4px 14px!important;min-height:26px!important;opacity:.85}
+/* greeting sits right next to the logo, on the right */
+/* greeting back at the left; day/date/temperature directly under it */
+html body .phone .hero .hudtags .hgreet{align-self:flex-end!important}
+html body .phone .hero .hudtags .hrow{margin-top:2px!important;justify-content:flex-end!important}
+html body .phone .evc,html body .phone .evc[aria-pressed=true]{border-radius:10px!important}
+.ftabs{display:none!important}
+html body .phone .hero .hudtags{gap:0!important}
+html body .phone .hero .hudtags .hgreet{height:auto!important;line-height:1.15!important;margin:0!important}
+html body .phone .hero .hudtags .hrow{margin:0!important;padding:0!important;line-height:1.15!important}
+html body .phone .hero .hudtags .hrow .tag{line-height:1.15!important}
+html body .phone .hero .hudtags{inset-inline-start:18px!important;inset-inline-end:auto!important;width:calc(100% - 48px)!important}
+html body .phone .cntline{font-size:12px!important;opacity:.55!important;margin:2px 0 -6px!important;text-align:start}
+/* no black frames: selected chips and the edit button use the brown */
+html body .phone .evc[aria-pressed=true],html body .phone .chip[aria-pressed=true]{border-color:#6b1b05!important;color:#6b1b05!important}
+html body .phone .evc{border:1px solid transparent}
+html body #edbtn{border-color:#6b1b05!important;color:#6b1b05!important;background:#f0f0f0!important;border-radius:10px!important}
+html body .phone .sw[aria-pressed=true]{outline-color:#6b1b05!important}
+/* onboarding next button: no frame, text right beside the arrow at the left edge */
+html body .phone .onb .ob-go{border:0!important;border-top:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;justify-content:flex-end!important;gap:14px!important;padding-inline:0!important}
+/* edit button removed from view (work directly with Claude) */
+html body #edbtn,html body .edfab{display:none!important}
+.bmdoll .bmlay{position:absolute;inset:0;background-size:contain;background-repeat:no-repeat;background-position:center bottom;pointer-events:none}
+.bmdoll{touch-action:none!important}
+html body #sheet [data-a=buildPick][aria-pressed=true]{border:1px solid #6b1b05!important;outline:1px solid #6b1b05!important;outline-offset:-2px;border-radius:10px!important}
+html body #sheet [data-a=buildPick]{border-radius:10px!important}
