@@ -4,7 +4,7 @@
 'use strict';
 if(window.WD_DOLL||window.WD_MANNEQUIN===false)return;
 var N=24,PRE=['d20_','','u30_','u60_'],lv=1,src=function(i,r){return 'mannequin/'+PRE[r==null?Math.round(lv):r]+('0'+i).slice(-2)+'.webp?v=3'},pos=0,cache=[],d=null,cache2=0;
-var lsrc=function(n,i,r){return 'mannequin/layers/'+n+'_'+PRE[r==null?Math.round(lv):r]+('0'+i).slice(-2)+'.webp?v=1'};
+var lsrc=function(n,i,r){return 'mannequin/layers/'+n+'_'+PRE[r==null?Math.round(lv):r]+('0'+i).slice(-2)+'.webp?v=2'};
 function idx(){return ((Math.round(pos)%N)+N)%N}
 function preload(){if(cache.length)return;for(var i=0;i<N;i++){var im=new Image();im.src=src(i,1);cache.push(im)}}
 function preload2(){if(cache2)return;cache2=1;[0,2,3].forEach(function(r){for(var i=0;i<N;i++){var im=new Image();im.src=src(i,r);cache.push(im);(window.WD_LAYERS||[]).forEach(function(n){var j=new Image();j.src=lsrc(n,i,r);cache.push(j)})}});for(var i=0;i<N;i++)(window.WD_LAYERS||[]).forEach(function(n){var j=new Image();j.src=lsrc(n,i,1);cache.push(j)})}

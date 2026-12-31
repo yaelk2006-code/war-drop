@@ -859,7 +859,7 @@ function editorHTML(){
 }
 function homeHTML(){
   var pcs=resolve(S.look),has=Object.keys(pcs).length,n=Math.max(1,S.seen.length),c=ctxNow();
-  window.WD_LAYERS=Object.keys(pcs).map(function(k){return pcs[k].layer}).filter(Boolean);
+  window.WD_LAYERS=Object.keys(pcs).map(function(k){return pcs[k].layer}).filter(Boolean).sort(function(x,y){var o=['blouse','dressb','dressp','skirt','boots'];return o.indexOf(x)-o.indexOf(y)});
   var ev=EV.filter(function(e){return e.id===S.event})[0]||EV[0];
   var photo=S.pv==='photo';
   var stage=photo?'<div class="photoav" id="photoav"><div class="pfloor"></div><img src="'+PHOTO_URL+'" alt="התמונה שלך" draggable="false"></div>':use3d()?'<div id="stage3d" class="stage3d"></div>':'<div class="stagesvg">'+avatarSVG(S.profile,pcs,{anim:S.anim,fill:true,vb:'-10 0 320 600'})+'</div>';
