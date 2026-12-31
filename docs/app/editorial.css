@@ -293,3 +293,9 @@ html body #edbtn{border-color:#6b1b05!important;color:#6b1b05!important;backgrou
 html body .phone .sw[aria-pressed=true]{outline-color:#6b1b05!important}
 /* onboarding next button: no frame, text right beside the arrow at the left edge */
 html body .phone .onb .ob-go{border:0!important;border-top:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;justify-content:flex-end!important;gap:14px!important;padding-inline:0!important}
+/* edit button removed from view (work directly with Claude) */
+html body #edbtn,html body .edfab{display:none!important}
+.bmdoll .bmlay{position:absolute;inset:0;background-size:contain;background-repeat:no-repeat;background-position:center bottom;pointer-events:none}
+.bmdoll{touch-action:none!important}
+html body #sheet [data-a=buildPick][aria-pressed=true]{border:1px solid #6b1b05!important;outline:1px solid #6b1b05!important;outline-offset:-2px;border-radius:10px!important}
+html body #sheet [data-a=buildPick]{border-radius:10px!important}

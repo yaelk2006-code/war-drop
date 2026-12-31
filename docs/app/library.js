@@ -12,6 +12,10 @@ window.WD_LIB=[
    views:[['חזית','closet/dress_black_front.webp'],['גב','closet/dress_black_back.webp'],['תקריב','closet/dress_black_close.webp']]},
   {id:'lib_dress_green',img:'closet/dress_green.webp',name:'שמלה ירוקה עם רוכסן',kind:'minidress',color:'olive',tags:[],pat:false,
    views:[['חזית','closet/dress_green_front.webp'],['גב','closet/dress_green_back.webp'],['תקריב','closet/dress_green_close.webp']]},
+  {id:'lib_skirt_croc',img:'closet/skirt_croc.webp',name:'חצאית עור תנין שחורה',kind:'skirt',color:'black',layer:'skirt',tags:[],pat:false,
+   views:[['חזית','closet/skirt_croc_front.webp'],['גב','closet/skirt_croc_back.webp'],['תקריב','closet/skirt_croc_close.webp']]},
+  {id:'lib_boots_patent',img:'closet/boots_patent.webp',name:'מגפי לכה שחורים',kind:'kneeboots',color:'black',layer:'boots',tags:[],pat:false,
+   views:[['חזית','closet/boots_patent_front.webp'],['גב','closet/boots_patent_back.webp'],['תקריב','closet/boots_patent_close.webp']]},
   {id:'lib_jacket_pink',img:'closet/jacket_pink.webp',name:'ז׳קט ורוד',kind:'jacket',color:'pink',tags:[],pat:false,
    views:[['חזית','closet/jacket_pink_front.webp'],['גב','closet/jacket_pink_back.webp'],['תקריב','closet/jacket_pink_close.webp']]}
 ];
